@@ -1,8 +1,8 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `silent-commands-shell:${scope.pathname}:`;
-const cacheName = `${prefix}2`;
-const shell = ['manifest.webmanifest', 'icons/app-192.png', 'icons/app-512.png', 'icons/app-maskable-512.png', 'icons/apple-touch-icon.png'];
+const cacheName = `${prefix}3-scaffold`;
+const shell = ['calendar-access.mjs', 'manifest.webmanifest', 'icons/app-192.png', 'icons/app-512.png', 'icons/app-maskable-512.png', 'icons/apple-touch-icon.png'];
 const assets = new Set(shell.map(path => new URL(path, scope).href));
 const urlForPage = scope.href;
 const index = new URL('index.html', scope);
