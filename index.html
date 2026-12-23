@@ -1,11 +1,12 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://accounts.google.com/gsi/client; style-src 'unsafe-inline'; connect-src blob: https://api.open-meteo.com https://en.wikipedia.org https://accounts.google.com/gsi/ https://www.googleapis.com/calendar/v3/; frame-src https://www.tradingview-widget.com https://accounts.google.com/gsi/; img-src 'self' blob:; media-src blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="format-detection" content="telephone=no"><meta name="color-scheme" content="light"><meta name="description" content="A camera-based prototype for reviewing and preparing silent commands."><meta name="theme-color" content="#f6f2eb"><meta name="apple-mobile-web-app-title" content="Silent Commands"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/app-192.png" type="image/png"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><title>Silent Commands · Actions</title><style>
 html{scrollbar-width:none} :root{color-scheme:light;--paper:#f6f2eb;--card:#fffdf8;--ink:#182d2b;--muted:#52635e;--line:#d8dfd5;--accent:#216557;--pale:#e5f2e7;--warn:#963d2b;--panel:#162e2a;font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper)}main{max-width:1240px;margin:auto;padding:28px max(16px,env(safe-area-inset-left)) 40px max(16px,env(safe-area-inset-right))}header{max-width:620px;margin:0 0 25px}.label{font-size:.73rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}h1{font:normal clamp(2.3rem,7.5vw,4.25rem)/.98 Georgia,serif;letter-spacing:-.055em;margin:.26em 0 .2em}h2{font-size:1.16rem;line-height:1.25;margin:0 0 .6rem}p{margin:.25rem 0 .8rem}header p{color:var(--muted);max-width:55ch}.layout{display:grid;gap:14px}.panel{padding:15px;background:var(--card);border:1px solid var(--line);border-radius:19px;min-width:0}.camera-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}.camera-toolbar h2{margin:0}.view{aspect-ratio:4/3;aspect-ratio:clamp(1.16,var(--feed-aspect,1.3333),1.56);background:var(--panel);position:relative;border-radius:12px;overflow:hidden;display:grid;place-items:center;color:#ebf8ed;isolation:isolate;container-type:size}.camera-feed{position:absolute;width:100%;width:min(100%,calc(100cqh * var(--feed-aspect,1.3333)));aspect-ratio:var(--feed-aspect,4/3);display:grid;place-items:center}.view[data-on="false"] .camera-feed{display:none}.view video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scaleX(-1)}.reticle{position:absolute;width:76%;height:88%;color:#e6ffe7;pointer-events:none}.reticle::before,.reticle::after,.reticle i::before,.reticle i::after{content:"";position:absolute;width:clamp(13px,4%,26px);height:clamp(13px,6%,26px);border:0 solid currentColor;filter:drop-shadow(0 1px 2px #132723)}.reticle::before{top:0;left:0;border-width:2px 0 0 2px;border-top-left-radius:8px}.reticle::after{top:0;right:0;border-width:2px 2px 0 0;border-top-right-radius:8px}.reticle i::before{bottom:0;left:0;border-width:0 0 2px 2px;border-bottom-left-radius:8px}.reticle i::after{bottom:0;right:0;border-width:0 2px 2px 0;border-bottom-right-radius:8px}.hud{margin-top:7px;border-radius:8px;background:#132723ed;color:#fff;padding:8px 10px;display:flex;align-items:center;gap:9px;font-size:.83rem;line-height:1.3;pointer-events:none}.hud-swatch{width:22px;height:22px;flex:none;border:1px solid #fff8;border-radius:5px}.hud small{display:block;color:#dbebde;font-size:.73rem}.placeholder{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:14px;font-size:.85rem;letter-spacing:.03em}.view[data-on="true"] .placeholder{display:none}.badge{display:inline-flex;border-radius:99px;padding:4px 10px;background:#e7eee8;color:#36564c;font-size:.75rem;font-weight:700}.badge[data-alert="true"]{background:#f9ebe3;color:var(--warn)}.status{display:flex;flex-wrap:wrap;gap:7px 12px;align-items:center;margin:12px 0;font-size:.875rem;color:var(--muted);min-height:25px}.window{border-radius:12px;background:#eef3eb;padding:12px;margin:14px 0;min-height:90px}.window strong{font-size:1.18rem}.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}button{appearance:none;font:inherit;font-size:.9rem;font-weight:675;min-height:46px;border-radius:9px;border:1px solid var(--accent);padding:8px 13px;cursor:pointer;background:var(--accent);color:#fff;touch-action:manipulation}button.secondary{background:transparent;color:var(--accent);border-color:var(--line)}button:disabled{opacity:.53;cursor:not-allowed}button:focus-visible,summary:focus-visible{outline:3px solid #ab562b;outline-offset:3px}.note{color:var(--muted);font-size:.86rem}.demo{display:grid;grid-template-columns:44px 1fr;gap:11px;align-items:center;margin:0 0 12px}.swatch{width:44px;height:44px;border-radius:10px;background:#457765;border:1px solid #0002}.cues{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.cues li{display:grid;grid-template-columns:2.65rem 1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:.875rem}.cues li[data-active="true"]{color:var(--accent)}.cues li small{color:var(--muted);font-size:.76rem}.detected{color:var(--accent);font-weight:700}.bottom{margin:13px 0 0}.help{margin-top:15px;padding:0 3px;color:var(--muted);font-size:.87rem}.help summary{cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;color:var(--accent);font-weight:700}.help summary:before{content:'+'}.help[open] summary:before{content:'−'}.help p{max-width:65ch}footer{border-top:1px solid var(--line);margin-top:12px;padding-top:11px;font-size:.8rem;color:var(--muted)}[hidden]{display:none!important}@media(min-width:700px){main{padding-top:44px}.layout{grid-template-columns:minmax(0,1.58fr) minmax(0,1fr);align-items:start}.panel{padding:20px}.view{max-height:min(58vh,540px)}}@media(max-width:359px){main{padding-left:11px;padding-right:11px}.panel{padding:11px}}
 .layout .commands{grid-column:1/-1}.commands h2{font-size:1.3rem}.fields{display:grid;gap:.7rem}.fields label{display:grid;gap:4px;min-width:0;font-weight:650;font-size:.9rem}.fields :is(select,input,textarea){font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:#fff;border:1px solid #aabbb0;border-radius:9px;padding:8px;min-width:0;width:100%;min-height:45px}.fields :is(select,input,textarea):focus{outline:2px solid var(--accent);outline-offset:2px}.split{display:grid;gap:.55rem}.action-status{color:var(--muted);font-size:.9rem;margin:.75rem 0}.review,.result{padding:12px;border-radius:12px;background:#eaf1e8;margin:10px 0;overflow-wrap:anywhere}.review{border:1px solid #91a995}.review strong,.result strong{display:block}.review p{margin:6px 0 0}.review #reviewText{white-space:pre-wrap;max-height:216px;overflow:auto}.result ul,.local ul{margin:.35rem 0 .75rem;padding-left:1.2rem}.result li{margin:.4rem 0}.actions-link{display:inline-flex;align-items:center;min-height:46px;border-radius:9px;padding:8px 13px;background:var(--accent);color:#fff;font-weight:650;text-decoration:none;margin:.3rem .35rem .3rem 0}.result a:not(.actions-link){color:var(--accent)}.result iframe{display:block;border:0;width:100%;height:101px;background:#fff;margin:.3rem 0;border-radius:8px}.result img{display:block;max-width:min(100%,420px);max-height:300px;margin:.6rem 0;border-radius:9px}.local{border-top:1px solid var(--line);margin:12px 0 0;padding:6px 0 0}.local summary{min-height:40px;display:flex;align-items:center;font-weight:650;color:var(--accent);cursor:pointer}.local summary:before{content:'+';margin-right:.45rem}.local[open] summary:before{content:'−'}.local li{overflow-wrap:anywhere;margin:.3rem 0}.local li button{margin-left:.5rem}.action-mode .hud-swatch{display:none}.action-mode .hud{font-size:.88rem}.action-mode .hud small{font-size:.76rem}body[data-review='yes'] .hud{background:#163a25}html{scrollbar-width:auto}@media(min-width:620px){.split{grid-template-columns:1fr 1fr}}@media(min-width:700px){.layout .commands{grid-column:2;grid-row:1 / span 2}.layout>.practice-panel{grid-column:1;grid-row:2}.layout>.camera-panel{grid-column:1;grid-row:1}.layout{align-items:start}.practice-panel{z-index:1}}
-.word-picker{margin:10px 0 14px;padding:10px;border-radius:10px;border:1px solid var(--line);color:var(--muted);font-size:.85rem}.word-picker summary{cursor:pointer;color:var(--accent);font-weight:700;min-height:34px;padding-top:5px}.word-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.word-grid label{display:flex;gap:7px;align-items:center;min-height:35px;color:var(--ink);overflow-wrap:anywhere}.word-grid input{accent-color:var(--accent);width:18px;height:18px}.practice-panel #switchMode{margin:.35rem 0 .7rem}.word-picker .note{margin:.5rem 0 0}.practice-panel .cues{margin-top:10px}.practice-panel .cues li{grid-template-columns:minmax(5.4rem,auto) 1fr auto}.practice-panel .cues li strong{overflow-wrap:anywhere}@media(max-width:699px){.camera-panel .view{margin-inline:-7px}.layout .commands{grid-row:1}.layout .practice-panel{grid-row:3}.layout .camera-panel{grid-row:2}}.practice-panel summary{cursor:pointer;color:var(--accent);font-weight:700;min-height:44px;display:flex;align-items:center}.practice-panel details[open] summary{margin-bottom:8px}
+.word-picker{margin:10px 0 14px;padding:10px;border-radius:10px;border:1px solid var(--line);color:var(--muted);font-size:.85rem}.word-picker summary{cursor:pointer;color:var(--accent);font-weight:700;min-height:34px;padding-top:5px}.word-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.word-grid label{display:flex;gap:7px;align-items:center;min-height:35px;color:var(--ink);overflow-wrap:anywhere}.word-grid input{accent-color:var(--accent);width:18px;height:18px}.practice-panel #switchMode{margin:.35rem 0 .7rem}.word-picker .note{margin:.5rem 0 0}.practice-panel .cues{margin-top:10px}.practice-panel .cues li{grid-template-columns:minmax(5.4rem,auto) 1fr auto}.practice-panel .cues li strong{overflow-wrap:anywhere}@media(max-width:699px){.camera-panel .view{margin-inline:-7px}.layout .commands{grid-row:2}.layout .practice-panel{grid-row:3}.layout .camera-panel{grid-row:1}}.practice-panel summary{cursor:pointer;color:var(--accent);font-weight:700;min-height:44px;display:flex;align-items:center}.practice-panel details[open] summary{margin-bottom:8px}
 .install-guide{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;padding:14px 16px;margin:0 0 18px;background:var(--pale);border:1px solid #aabfb0;border-radius:15px}.install-guide img{width:48px;height:48px;border-radius:12px}.install-guide h2{margin:0 0 5px}.install-guide p,.install-guide ol{margin:0 0 8px}.install-guide ol{padding-left:1.25rem}.install-buttons{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.install-guide button.secondary,#showInstall{border-color:#7b9e90}.install-footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.install-footer p{flex:1 1 35ch;margin:0}
 .start-options{margin:0 0 17px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 15px}.start-options .row{margin-top:0}.start-options .note{margin:8px 0 0}.start-options a{color:var(--accent);font-weight:650}.start-options button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:white}.review .row{margin-top:10px}
+.agent-card{padding:14px 16px;margin:0 0 12px;background:#f1f6ef;border:1px solid #c3d9cb;border-radius:13px}.agent-card h2{margin:5px 0 5px;line-height:1.2}.agent-card p{margin:0}.agent-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px}.agent-local{font-size:.72rem;font-weight:650;color:var(--accent)}.agent-error{color:var(--warn);font-weight:650}.commands>[hidden],.agent-card>[hidden],.fields [hidden]{display:none!important}.commands .action-status{min-height:auto}.commands .fields{margin-top:.45rem}.commands details.local:has(#action) .fields{margin-bottom:.3rem}.agent-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 </style></head><body><main>
-<header><span class="label">Camera prototype · V1</span><h1>Silent Commands</h1><p>Pick an action below, or start the camera to try silent mouth commands. Review each action before you approve it.</p></header>
+<header><span class="label">Silent intent assistant</span><h1>Silent Commands</h1><p>Mouth what you want to do. I’ll ask for what’s missing and show you the exact action before anything runs.</p></header>
 <section id="installGuide" class="install-guide" aria-labelledby="installTitle" hidden><img src="./icons/app-192.png" alt="" width="48" height="48"><div>
 <h2 id="installTitle">Install Silent Commands</h2>
 <p id="installIntro">Add it to your Home Screen to open it like an app.</p>
@@ -13,7 +14,7 @@ html{scrollbar-width:none} :root{color-scheme:light;--paper:#f6f2eb;--card:#fffd
 <p id="installAndroid" hidden>Open this page in Chrome. Tap the three-dot menu and choose <strong>Install app</strong> or <strong>Add to Home screen</strong>, if available.</p>
 <div class="install-buttons"><button id="installNow" type="button" hidden>Install app</button><button id="installLater" class="secondary" type="button">Not now</button></div>
 </div></section>
-<section class="start-options" aria-label="Choose how to start"><div class="row"><button type="button" id="quickStart" class="secondary" aria-pressed="true">Quick start</button><button type="button" id="trainStart" class="secondary" aria-pressed="false">Train for accuracy</button></div><p id="startDescription" class="note" aria-live="polite">Pick an action right away. The camera is optional and can make starter guesses without word practice.</p><p class="note"><a href="#cameraPanel">Go to camera</a></p></section>
+<section class="start-options" aria-label="Choose how to start"><div class="row"><button type="button" id="quickStart" class="secondary" aria-pressed="true">Quick start</button><button type="button" id="trainStart" class="secondary" aria-pressed="false">Train for accuracy</button></div><p id="startDescription" class="note" aria-live="polite">Start the camera and try a supported cue without training. Starter matches are guesses; you choose whether they’re right.</p><p class="note"><a href="#cameraPanel">Go to camera</a></p></section>
 <div class="layout"><section class="panel camera-panel" id="cameraPanel" aria-label="Camera and calibration">
 <div class="camera-toolbar"><h2>Camera</h2><button type="button" id="camera">Start camera</button></div>
 <div class="view" id="view" data-on="false"><div class="camera-feed"><video id="video" autoplay playsinline muted aria-label="Front camera preview"></video><div class="reticle" aria-hidden="true"><i></i></div></div><div class="placeholder"><svg aria-hidden="true" width="68" height="48" viewBox="0 0 68 48" fill="none"><path d="M9 24c11-8 17-14 24-8 8-6 15 0 26 8-7 6-17 13-25 13S17 30 9 24Zm0 0c18 4 32 4 50 0" stroke="#c8edc9" stroke-width="1.5" stroke-linejoin="round"/><path d="M1 14V3h12m42 0h12v11M1 34v11h12m42 0h12V34" stroke="#a7d1b7" stroke-width="1.5"/></svg>Front camera is off</div></div><div class="hud" id="hud" hidden aria-hidden="true"><span id="hudColor" class="hud-swatch"></span><span><strong id="hudMatch"></strong><small id="hudHint"></small></span></div>
@@ -24,29 +25,36 @@ html{scrollbar-width:none} :root{color-scheme:light;--paper:#f6f2eb;--card:#fffd
 <details id="optionalPractice"><summary>Optional camera practice and match details</summary><p class="note">Start the camera, then choose Improve accuracy to teach it your mouth shapes. This is optional.</p><h2>Practice words</h2><ul id="cues" class="cues"></ul><p class="note bottom">Start and end each cue with relaxed lips. Use the same mouth shape each time.</p>
 <div class="window" aria-live="polite"><span class="label">Detected cue</span><br><strong id="detected" class="detected">Waiting for calibration</strong><div id="match" class="note">Match strength is relative to your samples, not an accuracy score.</div></div>
 <button type="button" id="switchMode" class="secondary" disabled>Switch to color practice</button><div id="demoArea" hidden><div class="demo"><div class="swatch" id="swatch" aria-hidden="true"></div><div><strong id="color">Color 1 of 4</strong><div class="note" id="demo" aria-live="polite">In Live mode, mouth POP to change the color.</div></div></div><button type="button" class="secondary" id="cancel" hidden>Cancel reset</button></div></details>
-</section><section class="panel commands" aria-label="Action controls">
-<h2>What do you want to do?</h2>
-<p class="note">Choose an action to start, even with the camera off. Camera guesses are experimental. Check the preview, then tap Yes, approve or use a trained silent YES.</p>
-<div class="fields"><label>Action<select id="action"></select></label>
+</section><section class="panel commands" aria-label="Silent assistant">
+<section id="agentCard" class="agent-card" aria-labelledby="agentHeading">
+<div class="agent-top"><span class="label" id="agentState">01 / Ready</span><span class="agent-local">On-device camera</span></div>
+<h2 id="agentHeading">Start with a silent cue</h2>
+<p class="note" id="agentPrompt" role="status">Start the camera, then mouth one supported command. Try TEXT, CALL or WEATHER.</p>
+<div id="agentChoices" class="row" hidden></div>
+</section>
+<details id="manualActions" class="local"><summary>Use manual actions instead</summary><div class="fields"><label>Action<select id="action"></select></label></div></details>
+<div class="fields" id="intentFields" hidden>
 <label id="recipientField" hidden>Contact<select id="recipient"></select></label>
 <label id="subjectField" hidden>Email subject<input id="subject" maxlength="160"></label>
 <label id="messageField" hidden>Message draft<textarea id="message" rows="3" maxlength="600"></textarea></label>
-<div class="fields" id="eventFields" hidden><label><span id="eventTitleLabel">Event title</span><input id="eventTitle" maxlength="120" autocomplete="off"></label>
-<div class="split"><label><span id="eventStartLabel">Start</span><input id="eventStart" type="datetime-local"></label><label id="eventEndField">End<input id="eventEnd" type="datetime-local"></label></div><p class="note" id="calendarTZ"></p></div>
+<div class="fields" id="eventFields" hidden><label id="eventTitleField"><span id="eventTitleLabel">Event title</span><input id="eventTitle" maxlength="120" autocomplete="off"></label>
+<div class="split"><label id="eventStartField"><span id="eventStartLabel">Start</span><input id="eventStart" type="datetime-local"></label><label id="eventEndField">End<input id="eventEnd" type="datetime-local"></label></div><p class="note" id="calendarTZ"></p></div>
 <div class="fields" id="placeFields" hidden><label>Destination to save<input id="placeInput" maxlength="220" autocomplete="off" placeholder="Place name or street address"></label><div class="row"><button id="savePlace" type="button" class="secondary">Save place on this device</button></div><p class="note" id="placeStatus" role="status"></p></div>
 <div class="fields" id="musicFields" hidden><label>Playlist or artist link to save<input id="musicInput" type="url" maxlength="700" autocomplete="off" placeholder="https://"></label><p class="note">Use a Spotify, Apple Music or YouTube link.</p><div class="row"><button id="saveMusic" type="button" class="secondary">Save music link on this device</button></div><p class="note" id="musicStatus" role="status"></p></div>
 <label id="noteField" hidden>Note<textarea id="noteText" rows="5" maxlength="4000" autocomplete="off" placeholder="Type a note to copy or download after approval"></textarea><span class="note">The draft is not saved by this page and does not sync to your notes app.</span></label>
 <label id="weatherField" hidden>Location<select id="weatherLocation"><option value="default">Dallas, TX (default)</option><option value="nearby">Use my approximate location</option></select></label>
 <label id="tickerField" hidden>Public watchlist<textarea id="watchlist" rows="2" maxlength="160" autocapitalize="characters" placeholder="Exchange:TICKER, Exchange:TICKER"></textarea><span class="note">Up to five symbols. Use the exchange prefix, e.g. NASDAQ:AAPL. This is not your portfolio.</span></label></div>
-<div class="row action-buttons"><button type="button" id="previewCmd" disabled>Preview action</button></div>
-<div class="action-status" id="actionStatus" role="status">Choose an action to get started. Only photos need the camera.</div>
+<div class="row action-buttons" id="manualPreview" hidden><button type="button" id="previewCmd" disabled>Preview action</button></div>
+<div class="row action-buttons" id="agentSteps" hidden><button type="button" id="agentNext">Continue</button><button type="button" id="agentBack" class="secondary" hidden>Back</button><button type="button" id="agentCancel" class="secondary">Cancel intent</button></div>
+<p class="note agent-error" id="agentError" role="status" hidden></p>
+<div class="action-status" id="actionStatus" role="status">Nothing runs until you approve a preview.</div>
 <div id="reviewCmd" class="review" hidden><strong id="reviewTitle"></strong><div id="reviewText"></div><p class="note" id="reviewHint">Check the details before you approve.</p><div class="row"><button type="button" id="approveCmd">Yes, approve</button><button type="button" id="cancelCmd" class="secondary" hidden>Cancel</button></div></div>
 <div id="actionResult" class="result" hidden></div>
-<details class="local"><summary>Local contacts</summary><p class="note">Add only what you need. These entries stay in this browser and are not your phone's address book.</p>
+<details class="local" id="localContacts"><summary>Local contacts</summary><p class="note">Add only what you need. These entries stay in this browser and are not your phone's address book.</p>
 <div class="fields"><label>Name<input id="contactName" maxlength="45" autocomplete="off"></label><div class="split"><label>Phone<input id="contactPhone" type="tel" maxlength="32" placeholder="+1 555 010 1234" autocomplete="off"></label><label>Email<input id="contactEmail" type="email" maxlength="160" autocomplete="off"></label></div></div>
 <div class="row"><button id="saveContact" type="button">Add contact</button></div><p class="note" id="contactStatus" role="status"></p><ul id="contactList"></ul></details>
 <details id="calendarConnectPanel" class="local" hidden><summary>Connect Google Calendar (optional)</summary><p class="note">Read up to 12 events from your primary Google Calendar over the next seven days. Google asks you which account to connect. The connection lasts in this tab only. Nothing is loaded until you preview and approve the agenda action.</p>
-<div class="row"><button id="calendarEnable" class="secondary" type="button">Enable Google connection</button><button id="calendarConnect" type="button" hidden>Choose a Google account</button><button id="calendarDisconnect" class="secondary" type="button" hidden>Disconnect and revoke</button></div><p id="calendarConnectionStatus" class="note" role="status"></p><p class="note">You can manage permission anytime in <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer">Google Account connections</a>.</p></details>
+<div class="row"><button id="calendarEnable" class="secondary" type="button">Enable Google connection</button><button id="calendarConnect" type="button" hidden>Choose a Google account</button><button id="calendarDisconnect" class="secondary" type="button" hidden>Disconnect and revoke</button><button id="calendarAgenda" class="secondary" type="button" hidden>Read upcoming events</button></div><p id="calendarConnectionStatus" class="note" role="status"></p><p class="note">You can manage permission anytime in <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer">Google Account connections</a>.</p></details>
 <details class="local"><summary>Privacy and stored data</summary><p class="note">Contacts, watchlist, saved place and music link are stored in this browser. Other pages on the same GitHub Pages origin can access that browser storage. Notes, drafts, camera frames and calibration aren't saved by the page. Lookups contact the named provider only after approval. Google and music handoffs share the previewed details with that service only when you tap the approved link. Don't save private details on a shared device.</p><button id="clearLocal" type="button" class="secondary">Clear saved data and note draft</button></details>
 </section></div>
 <details class="help"><summary>How to get a better match</summary><p>Face the camera straight on with your forehead and chin in view. If the camera cuts off your face, move back a little. Use one cue at a time. If tracking drops, bring your face back to center. If your lighting or camera angle changes, recalibrate.</p><p>The camera matches your silent mouth movements to recordings you make. It does not read arbitrary speech. Matches may be wrong or missed. Check previews and try fewer action words at first.</p></details>
@@ -216,16 +224,19 @@ function classify(candidate,bank,useStarters=false){
   }).sort((a,b)=>a.d-b.d);
   if(scores.length<(practiceMode?4:3)) return null;
   const [a,b]=scores, margin=(b.d-a.d)/Math.max(.014,b.d);
+  const isAction=key=>!['yes','no','ee','oo','pop','ah'].includes(key);
+  const alternatives=!practiceMode&&isAction(a.key)&&isAction(b.key)&&b.d<=b.limit*1.2&&margin<.26?[b.key]:[];
+  const closeChoice=()=>alternatives.length&&a.d<=a.limit*1.15&&margin>=0?{key:a.key,strength:'Guess',degraded:!!candidate.degraded,starter:a.starter,alternatives}:null;
   if(candidate.degraded){
-    if(a.d>a.limit*1.2||margin<.09||b.d-a.d<.004)return null;
-    return {key:a.key,strength:'Guess',degraded:true};
+    if(a.d>a.limit*1.2||margin<.09||b.d-a.d<.004)return closeChoice();
+    return {key:a.key,strength:'Guess',degraded:true,alternatives};
   }
   if(a.starter){
-    if(a.d>a.limit*1.40||margin<.09||b.d-a.d<.0035)return null;
-    return {key:a.key,strength:'Guess',starter:true,degraded:false};
+    if(a.d>a.limit*1.40||margin<.09||b.d-a.d<.0035)return closeChoice();
+    return {key:a.key,strength:'Guess',starter:true,degraded:false,alternatives};
   }
-  if(a.d>a.limit || margin<.17 || b.d-a.d<.006) return null;
-  return {key:a.key,strength:margin>=.38 && a.d<a.limit*.7?'Strong':'Fair',degraded:false};
+  if(a.d>a.limit || margin<.17 || b.d-a.d<.006) return closeChoice();
+  return {key:a.key,strength:margin>=.38 && a.d<a.limit*.7?'Strong':'Fair',degraded:false,alternatives};
 }
 function neutralNoise(frames,baseline){return frames.map(f=>mag(sub(f,baseline))).sort((a,b)=>a-b)[Math.floor(frames.length*.9)] ?? 1;}
 function emptyBank(){return Object.fromEntries(cues.map(c=>[c.key,[]]));}
@@ -258,7 +269,7 @@ for(const c of actionCues){
 function canChooseWords(){return !practiceMode&&(mode==='off'||mode==='live'||mode==='rest'&&doPractice&&!recording);}
 function selectTrainingWords(){
   cues=practiceMode?demoCues:actionCues.filter(c=>c.key==='yes'||c.key==='no'||selectedWords.has(c.key));bank=emptyBank();index=0;
-  $('wordPicker').hidden=practiceMode||mode!=='live';copy('wordSummary',`Practice words · ${cues.length} selected`);copy('trainingCount',`${cues.length} words · ${cues.length*3} samples. YES and NO are required. These are only for optional practice. All actions stay available in the menu.`);
+  $('wordPicker').hidden=practiceMode||mode!=='live';copy('wordSummary',`Practice words · ${cues.length} selected`);copy('trainingCount',`${cues.length} words · ${cues.length*3} samples. YES and NO are required. Practice is optional; all actions are still available.`);
   $('cues').replaceChildren();lists=cues.map(c=>{ const li=document.createElement('li');
   const key=document.createElement('strong'), action=document.createElement('span'), counter=document.createElement('small');
   key.textContent=c.label;action.textContent=c.action;li.append(key,action,counter);$('cues').append(li);return {li,counter};});
@@ -270,7 +281,7 @@ function present(){
   $('wordPicker').hidden=!mayChoose||!(preferredTraining||$('optionalPractice').open);
   $('wordGrid').querySelectorAll('input').forEach(el=>{el.disabled=!mayChoose||el.dataset.required==='true';});
   $('quickStart').setAttribute('aria-pressed',String(!preferredTraining));$('trainStart').setAttribute('aria-pressed',String(preferredTraining));
-  copy('startDescription',preferredTraining?'Choose practice words, start the camera, then record three samples per word. You can stop practice and use the same actions at any time.':'Pick an action right away. The camera is optional and can make starter guesses without word practice.');
+  copy('startDescription',preferredTraining?'Choose practice words, start the camera, then record three samples per word. You can stop practice and use the same actions at any time.':'Start the camera and try a supported cue without training. Starter matches are guesses; you choose whether they’re right.');
   $('camera').disabled=mode==='loading';copy('camera',mode==='loading'?'Starting camera…':stream?'Stop camera':'Start camera');
   $('practice').hidden=mode!=='teach'&&!(mode==='rest'&&doPractice);
   $('finishPractice').hidden=practiceMode||!doPractice||!['rest','teach'].includes(mode);
@@ -297,9 +308,10 @@ function present(){
   $('swatch').style.backgroundColor=colors[demo.color];copy('color',`Color ${demo.color+1} of 4`);copy('demo',demo.note);$('cancel').hidden=!demo.until;
 }
 function setTracking(label,detail,ok=false,alert=false){copy('badge',label);copy('tracking',detail);$('badge').dataset.alert=String(alert);tracked=ok;}
-function resetCalibration(train=practiceMode){cancelAction('');clearResult();mode='rest';doPractice=train;stable=[];neutral=null;gate=null;recording=null;bank=emptyBank();index=0;match=null;banner='';demo=emptyDemo();present();}
+function resetCalibration(train=practiceMode){if(intentState)exitIntent('Camera recalibrating. Intent canceled.');cancelAction('');clearResult();mode='rest';doPractice=train;stable=[];neutral=null;gate=null;recording=null;bank=emptyBank();index=0;match=null;banner='';demo=emptyDemo();present();}
 function stop(message=''){
-  if(pendingAction)cancelAction('Camera stopped. Preview canceled.');
+  if(intentState)exitIntent('Camera stopped. Intent canceled.');
+  else if(pendingAction)cancelAction('Camera stopped. Preview canceled.');
   if(actionJob){clearResult();copy('actionStatus','Lookup canceled because the camera stopped.');}
   generation++; if(stream){stream.getTracks().forEach(tr=>tr.stop());stream=null;}
   video.pause();video.srcObject=null; $('view').dataset.on='false';$('view').style.removeProperty('--feed-aspect');
@@ -407,7 +419,8 @@ $('practice').addEventListener('click',()=>{
   present();
 });
 function chooseMode(train){
-  if(pendingAction?.cue)cancelAction('Camera mode changed. Preview canceled.');
+  if(intentState)exitIntent('Camera mode changed. Intent canceled.');
+  else if(pendingAction?.cue)cancelAction('Camera mode changed. Preview canceled.');
   preferredTraining=train;
   if(practiceMode){practiceMode=false;$('demoArea').hidden=true;copy('switchMode','Switch to color practice');}
   if(train){$('optionalPractice').open=true;selectTrainingWords();$('wordPicker').open=true;}
@@ -416,7 +429,7 @@ function chooseMode(train){
     if(train||!neutral)resetCalibration(train);
     else {doPractice=false;mode='live';banner='';recording=null;gate?.reset();present();}
   }else present();
-  const section=document.querySelector(train?'.camera-panel':'.commands');
+  const section=$('cameraPanel');
   if(!inView(section))section.scrollIntoView({block:'start',behavior:'instant'});
 }
 $('reset').addEventListener('click',()=>{if(practiceMode)resetCalibration(true);else chooseMode(true);});
@@ -434,6 +447,7 @@ let googleLibraryReady=false;
 const agendaAccess=calendarAccess({clientId:GOOGLE_OAUTH_CLIENT_ID,onState:({status,message})=>{
   copy('calendarConnectionStatus',message);$('calendarDisconnect').hidden=status!=='connected';
   $('calendarConnect').hidden=!googleLibraryReady||status==='connected';
+  $('calendarAgenda').hidden=status!=='connected';
   if(status!=='connected'&&currentAction()==='agenda'){cancelAction('Connect Google Calendar first.');clearResult();}
 }});
 if(agendaAccess.configured&&window.isSecureContext){
@@ -446,12 +460,14 @@ if(agendaAccess.configured&&window.isSecureContext){
   });
   $('calendarConnect').addEventListener('click',()=>agendaAccess.connect());
   $('calendarDisconnect').addEventListener('click',()=>void agendaAccess.disconnect());
+  $('calendarAgenda').addEventListener('click',()=>{if(intentState)exitIntent('');invalidateSelection();$('manualActions').open=true;$('action').value='agenda';showFields();presentActions(performance.now());previewAction();});
 }
 const localKey='silent-commands-v1-settings';
 const wikiPage='https://en.wikipedia.org/wiki/Portal:Current_events';
 const wikiAPI='https://en.wikipedia.org/w/api.php?action=parse&page=Portal:Current_events&prop=text&format=json&formatversion=2&origin=*';
 const tvPage='https://www.tradingview.com/';
 let pendingAction=null,previewTimer=null,actionJob=null,objectURLs=[],copyTimer=null,quotesTimer=null;
+let intentState=null;
 const blankSaved=()=>({contacts:[],watchlist:'',place:'',music:''});
 let saved=blankSaved();
 try{const v=JSON.parse(localStorage.getItem(localKey)||'null');if(v&&Array.isArray(v.contacts)) saved={contacts:v.contacts.filter(c=>typeof c?.name==='string'&&typeof c?.id==='string'&&(!c.phone||validPhone(c.phone))&&(!c.email||validEmail(c.email))).slice(0,10),watchlist:typeof v.watchlist==='string'?v.watchlist.slice(0,160):'',place:typeof v.place==='string'?v.place.trim().slice(0,220):'',music:validMusic(v.music)||''};}catch{}
@@ -509,8 +525,14 @@ function showFields(){
   const shown={recipientField:isCommunication(a),subjectField:a==='email',messageField:a==='text'||a==='email',eventFields:a==='calendar'||a==='reminder',placeFields:a==='navigate',musicFields:a==='music',noteField:a==='note',weatherField:a==='weather',tickerField:a==='watch'};
   Object.entries(shown).forEach(([id,on])=>{$(id).hidden=!on;});refreshTargets();
   if(a==='text')$('message').maxLength=400;else $('message').maxLength=600;
+  for(const id of ['eventTitleField','eventStartField','savePlace','saveMusic'])$(id).hidden=false;
   $('eventEndField').hidden=a==='reminder';copy('eventTitleLabel',a==='reminder'?'Reminder title':'Event title');copy('eventStartLabel',a==='reminder'?'Remind me at':'Start');
   copy('calendarTZ',a==='reminder'?`Device time zone: ${tz}. Opens a 15-minute event draft, not a Google Task. Set the notification in Google Calendar before saving.`:`Device time zone: ${tz}. Check the account and calendar before saving. No guests are added.`);
+  if(intentState){const step=intentState.phase==='collect'?intentState.steps[intentState.index]:null;for(const id of Object.keys(shown))$(id).hidden=id!==step?.group;
+    if(step?.group==='eventFields'){for(const id of ['eventTitleField','eventStartField','eventEndField'])$(id).hidden=id!==step.field;}
+    $('savePlace').hidden=true;$('saveMusic').hidden=true;$('intentFields').hidden=!step;
+  }else $('intentFields').hidden=!a||!$('manualActions').open||!Object.values(shown).some(Boolean);
+  $('manualPreview').hidden=!!intentState||!$('manualActions').open;
 }
 function clearResult(){
   actionJob?.abort();actionJob=null;
@@ -520,7 +542,7 @@ function clearResult(){
 }
 function cancelAction(note){clearTimeout(previewTimer);pendingAction=null;$('reviewCmd').hidden=true;$('cancelCmd').hidden=true;document.body.dataset.review='no';if(note)copy('actionStatus',note);}
 function invalidateSelection(){
-  if(pendingAction)cancelAction('Selection changed. Preview it again before approving.');
+  if(pendingAction){if(intentState?.phase==='review')exitIntent('Details changed. Start the intent again before approving.');else cancelAction('Selection changed. Preview it again before approving.');}
   clearResult();
 }
 function actionLabel(a){return actions.find(([k])=>k===a)?.[1]||'Action';}
@@ -544,14 +566,16 @@ function snapshotAction(){
     return {a,title:reminder?'Create a calendar reminder':'Create a calendar event',eventName:title,start,end,detail:`${title}\n${formatter.format(start)} to ${formatter.format(end)} (${tz})\n${next}`};
   }
   if(a==='navigate'){
-    if(!saved.place)throw new Error('Enter and save a destination first.');
-    if($('placeInput').value.trim()!==saved.place)throw new Error('Save the edited destination before previewing.');
-    return {a,title:'Get directions',place:saved.place,detail:`${saved.place}\nWhen you tap the approved link, Google Maps receives this destination. This page does not request your starting location.`};
+    const place=intentState?.key===a?$('placeInput').value.trim():saved.place;
+    if(!place)throw new Error('Enter a destination first.');
+    if(!intentState&&$('placeInput').value.trim()!==place)throw new Error('Save the edited destination before previewing.');
+    return {a,title:'Get directions',place,detail:`${place}\nWhen you tap the approved link, Google Maps receives this destination. This page does not request your starting location.`};
   }
   if(a==='music'){
-    if(!saved.music)throw new Error('Enter and save a supported music link first.');
-    if(validMusic($('musicInput').value.trim())!==saved.music)throw new Error('Save the edited music link before previewing.');
-    return {a,title:'Open music link',url:saved.music,detail:`${saved.music}\nTap the approved link to open it. This page will not start playback.`};
+    const url=intentState?.key===a?validMusic($('musicInput').value.trim()):saved.music;
+    if(!url)throw new Error('Enter a supported music link first.');
+    if(!intentState&&validMusic($('musicInput').value.trim())!==url)throw new Error('Save the edited music link before previewing.');
+    return {a,title:'Open music link',url,detail:`${url}\nTap the approved link to open it. This page will not start playback.`};
   }
   if(a==='note'){
     const note=$('noteText').value;
@@ -579,51 +603,150 @@ function previewAction(now=performance.now(),cue=null){
   if(document.hidden||cue&&(mode!=='live'||!tracked||lastFrame+450<now||practiceMode))return;
   clearResult();
   try{
-    const cmd=snapshotAction();if(cmd.a==='photo'&&(!stream?.active||video.readyState<2))throw new Error('Start the camera before taking a photo.');
-    clearTimeout(previewTimer);const duration=cue?14500:30000;
-    pendingAction={cmd,cue,earliest:now+650,until:now+duration};previewTimer=setTimeout(()=>cancelAction('Preview expired. Nothing ran.'),duration);
+    const cmd=Object.freeze(snapshotAction());if(cmd.a==='photo'&&(!stream?.active||video.readyState<2))throw new Error('Start the camera before taking a photo.');
+    clearTimeout(previewTimer);const duration=cue&&!intentState?14500:30000;
+    pendingAction={cmd,cue,earliest:now+650,until:now+duration};previewTimer=setTimeout(()=>expirePreview(),duration);
     const caution=cue&&cue.strength!=='Strong'?(cue.degraded?'Best guess from partial tracking. Confirm only if this is right.\n\n':cue.starter?'Starter guess. Confirm only if this is right.\n\n':'Tentative match. Confirm only if this is right.\n\n'):'';
     copy('reviewTitle',cmd.title);copy('reviewText',caution+cmd.detail);copy('reviewHint',cmd.a==='agenda'?'Tap Yes, approve near this calendar preview. Calendar reads do not use camera approval.':personalYes()&&mode==='live'?'Tap Yes, approve or silently mouth your trained YES.':mode==='live'?'Tap Yes, approve. To use silent YES, first teach it in Train for accuracy.':'Tap Yes, approve to proceed, or Cancel.');
     $('reviewCmd').hidden=false;$('cancelCmd').hidden=false;document.body.dataset.review='yes';copy('actionStatus','Check the action and destination before approving.');
     gate?.reset();
     if(!inView($('reviewCmd'))) $('reviewCmd').scrollIntoView({block:'nearest',behavior:'instant'});
-  }catch(e){cancelAction(e.message);}
+  }catch(e){if(intentState?.phase==='review')exitIntent(e.message);else cancelAction(e.message);}
 }
 function inView(el){const b=el.getBoundingClientRect();return b.top>=0&&b.bottom<=window.innerHeight;}
+const step=(group,prompt,label,field=group)=>({group,prompt,label,field});
+const recipient=(prompt)=>step('recipientField',prompt,'Choose a contact','recipient');
+const eventSteps=(isReminder)=>[
+  step('eventFields',isReminder?'What should I remind you about?':'What should I call the event?','Add a title','eventTitleField'),
+  step('eventFields',isReminder?'When should I remind you?':'When does it start?','Choose a date and time','eventStartField'),
+  ...isReminder?[]:[step('eventFields','When does it end?','Choose an end time','eventEndField')]
+];
+const intentSteps={
+  call:[recipient('Who do you want to call?')],
+  text:[recipient('Who do you want to text?'),step('messageField','What should the text say?','Type your message','message')],
+  email:[recipient('Who do you want to email?'),step('subjectField','What is the subject? You can leave it blank.','Optional subject','subject'),step('messageField','What should the email say?','Type your message','message')],
+  calendar:eventSteps(false),reminder:eventSteps(true),
+  navigate:[step('placeFields','Where do you want to go?','Enter a place or address','placeInput')],
+  music:[step('musicFields','What do you want to open?','Enter a Spotify, Apple Music or YouTube link','musicInput')],
+  note:[step('noteField','What should the note say?','Type a note','noteText')],
+  weather:[step('weatherField','Which location should I check?','Choose a location','weatherLocation')],
+  watch:[step('tickerField','Which symbols should I check?','Enter up to five exchange-prefixed symbols','watchlist')],
+  photo:[],news:[]
+};
+const captureLabels={call:'Call',text:'Text',email:'Email',calendar:'Calendar event',navigate:'Directions',music:'Music',note:'Note',reminder:'Reminder',weather:'Weather',photo:'Photo',news:'Headlines',watch:'Public quotes'};
+function isIntent(k){return Object.hasOwn(intentSteps,k);}
+function agentError(text=''){$('agentError').hidden=!text;copy('agentError',text);}
+function resetIntentFields(key){
+  if(isCommunication(key))for(const id of ['recipient','subject','message'])$(id).value='';
+  if(key==='calendar'||key==='reminder')for(const id of ['eventTitle','eventStart','eventEnd'])$(id).value='';
+  if(key==='note')$('noteText').value='';
+  if(key==='navigate')$('placeInput').value=saved.place;
+  if(key==='music')$('musicInput').value=saved.music;
+  if(key==='weather')$('weatherLocation').value='default';
+}
+function renderIntent(move=false){
+  const g=intentState, choose=g?.phase==='clarify', collect=g?.phase==='collect', review=g?.phase==='review';
+  $('agentChoices').replaceChildren();$('agentChoices').hidden=!choose;$('agentSteps').hidden=!collect;$('manualActions').hidden=!!g;
+  $('agentBack').hidden=!collect||!g.index;
+  let stage='01 / Ready',title='Start with a silent cue',prompt='Start the camera, then mouth one supported command. Try TEXT, CALL or WEATHER.';
+  if(choose){
+    stage='02 / Check the match';title=g.choices.length>1?'Which command did you mean?':'Did I get that right?';
+    prompt=g.cue.degraded?'I only saw part of your face. Choose a match or try the cue again.':g.cue.starter?'This is a starter guess. Choose a match or try again.':'I’m not sure about that cue. Choose a match or try again.';
+    for(const key of g.choices){const btn=make('button',captureLabels[key]);btn.type='button';btn.addEventListener('click',()=>beginIntent(key,key===g.cue.key?g.cue:null));$('agentChoices').append(btn);}
+    const again=make('button','Try again');again.type='button';again.className='secondary';again.addEventListener('click',()=>exitIntent('Nothing ran. Try mouthing the command again.'));$('agentChoices').append(again);
+  }else if(collect){
+    const st=g.steps[g.index];stage=`03 / Detail ${g.index+1} of ${g.steps.length}`;title=`Intent: ${captureLabels[g.key]}`;prompt=st.prompt;
+    if(st.group==='recipientField'&&!saved.contacts.some(c=>c[contactMethod(g.key)]))prompt+=' Add a contact under Local contacts, then select it here.';
+    copy('agentNext',g.index+1===g.steps.length?'Review action':'Continue');
+  }else if(review){
+    stage='04 / Approve';title='Check before I hand off';prompt='Review the exact details below. Nothing will run without your approval.';
+  }
+  copy('agentState',stage);copy('agentHeading',title);copy('agentPrompt',prompt);agentError();showFields();
+  if(move&&!inView($('agentCard')))$('agentCard').scrollIntoView({block:'nearest',behavior:'instant'});
+}
+function exitIntent(note='',keepResult=false){
+  const key=intentState?.key;intentState=null;if(key)resetIntentFields(key);
+  $('action').value='';cancelAction(note);if(!keepResult)clearResult();renderIntent();presentActions(performance.now());
+}
+function expirePreview(){if(intentState?.phase==='review')exitIntent('Preview expired. Nothing ran.');else cancelAction('Preview expired. Nothing ran.');}
+function beginIntent(key,cue){
+  if(!isIntent(key)||document.hidden||mode!=='live'||!tracked||practiceMode){
+    exitIntent('Camera tracking ended. Bring your face back into view and try again.');return;
+  }
+  cancelAction('');clearResult();$('manualActions').open=false;resetIntentFields(key);$('action').value=key;
+  const steps=intentSteps[key];intentState={key,cue:cue?{...cue}:null,steps,index:0,phase:steps.length?'collect':'review'};
+  copy('actionStatus','Nothing runs until you approve a preview.');renderIntent(true);
+  if(!steps.length)previewAction(performance.now(),intentState.cue);
+  presentActions(performance.now());
+}
+function intentCorrection(m){
+  const choices=[...new Set([m.key,...(m.alternatives||[])])].filter(isIntent).slice(0,2);
+  if(!choices.length)return;
+  cancelAction('');clearResult();$('manualActions').open=false;$('action').value='';
+  intentState={phase:'clarify',choices,cue:{...m},index:0};copy('actionStatus','Nothing runs until you approve a preview.');renderIntent(true);
+}
+function validateIntentDetail(g){
+  const st=g.steps[g.index];
+  if(st.group==='recipientField'&&!currentTarget()?.[contactMethod(g.key)])return 'Choose a contact first.';
+  if(st.field==='message'&&!$('message').value.trim())return 'Type a message before continuing.';
+  if(st.field==='eventTitleField'&&!$('eventTitle').value.trim())return 'Enter a title first.';
+  if(st.field==='eventStartField'){
+    const d=localDate($('eventStart').value);if(!d||d.getFullYear()<1900||d.getFullYear()>2200)return 'Choose a valid date and time between 1900 and 2200.';
+  }
+  if(st.field==='eventEndField'){
+    const a=localDate($('eventStart').value),b=localDate($('eventEnd').value);if(!a||!b||b<=a||b.getFullYear()>2200)return 'Choose a valid time after the start.';
+  }
+  if(st.field==='placeInput'&&!$('placeInput').value.trim())return 'Type a destination first.';
+  if(st.field==='musicInput'&&!validMusic($('musicInput').value.trim()))return 'Use a supported Spotify, Apple Music or YouTube link.';
+  if(st.field==='noteText'&&!$('noteText').value.trim())return 'Type a note first.';
+  if(st.field==='watchlist'){
+    const all=[...new Set($('watchlist').value.trim().toUpperCase().split(/[\s,]+/).filter(Boolean))];
+    if(!all.length||all.length>5||all.some(x=>!(/^[A-Z0-9]{2,16}:[A-Z0-9.\-]{1,18}$/).test(x)))return 'Use one to five symbols like NASDAQ:AAPL.';
+  }
+  return '';
+}
+function continueIntent(){
+  const g=intentState;if(g?.phase!=='collect')return;
+  const err=validateIntentDetail(g);if(err){agentError(err);return;}
+  if(g.index+1<g.steps.length){g.index++;renderIntent();return;}
+  g.phase='review';renderIntent();previewAction(performance.now());
+}
 function receiveCue(m,now){
-  if(mode!=='live'||!tracked||document.hidden)return;
-  if(pendingAction&&now>=pendingAction.until){cancelAction('Preview expired. Nothing ran.');return;}
+  if(mode!=='live'||!tracked||document.hidden||practiceMode)return;
+  if(pendingAction&&now>=pendingAction.until){expirePreview();return;}
   if(m.key==='no'&&!m.starter){
-    if(pendingAction)cancelAction('Canceled. Nothing ran.');
+    if(intentState)exitIntent('Canceled. Nothing ran.');
+    else if(pendingAction)cancelAction('Canceled. Nothing ran.');
     else {clearResult();copy('actionStatus','Action output cleared.');}
     return;
   }
   if(pendingAction){
     if(m.key!=='yes')return;
     if(pendingAction.cmd.a==='agenda'){copy('reviewHint','For Google Calendar, tap Yes, approve. Nothing loaded.');return;}
-    if(now<pendingAction.earliest||m.strength!=='Strong'||m.degraded||trackingDegraded||!personalYes()){copy('reviewHint','No action taken. Tap Yes, approve or use a clear, trained silent YES.');return;}
+    if(now<pendingAction.earliest||m.strength!=='Strong'||m.degraded||m.starter||trackingDegraded||!personalYes()){copy('reviewHint','No action taken. Tap Yes, approve or use a clear, trained silent YES.');return;}
     approvePreview(now);return;
   }
-  if(actions.some(([key])=>key===m.key)){
-    $('action').value=m.key;showFields();previewAction(now,m);
-  }
+  if(intentState||$('manualActions').open&&currentAction()||!isIntent(m.key))return;
+  if(m.strength!=='Strong'||m.degraded||m.starter||(m.alternatives||[]).length){intentCorrection(m);return;}
+  beginIntent(m.key,m);
 }
 function approvePreview(now=performance.now()){
   if(!pendingAction||document.hidden)return;
-  if(now>=pendingAction.until){cancelAction('Preview expired. Nothing ran.');return;}
-  const {cmd,cue}=pendingAction;if(cue?.key===cmd.a)retainSample(cmd.a,cue.sample);
-  cancelAction('Approved.');void runAction(cmd);
+  if(now>=pendingAction.until){expirePreview();return;}
+  const {cmd,cue}=pendingAction;
+  const recognized=intentState?.cue||cue;
+  if(recognized?.key===cmd.a&&recognized.strength==='Strong'&&!recognized.degraded&&!recognized.starter)retainSample(cmd.a,recognized.sample);
+  if(intentState)exitIntent('Approved.',true);else cancelAction('Approved.');
+  void runAction(cmd);
 }
 function presentActions(now){
-  $('previewCmd').disabled=!currentAction();
-  $('switchMode').disabled=mode==='loading';
-  if(pendingAction&&now>=pendingAction.until)cancelAction('Preview expired. Nothing ran.');
-  document.body.classList.toggle('action-mode',!practiceMode);
-  if(practiceMode)return;
-  const a=currentAction();
-  copy('hudMatch',pendingAction?pendingAction.cmd.title:`${$('detected').textContent} · ${actionLabel(a)}`);
-  copy('hudHint',pendingAction?'Check preview to approve':tracked?'Mouth an action word to preview':'Bring your face back into view');
+  $('previewCmd').disabled=!currentAction();$('switchMode').disabled=mode==='loading';
+  if(pendingAction&&now>=pendingAction.until)expirePreview();
+  document.body.classList.toggle('action-mode',!practiceMode);if(practiceMode)return;
+  const a=currentAction(),title=pendingAction?.cmd.title||intentState?.key&&captureLabels[intentState.key]||'Ready for a cue';
+  copy('hudMatch',title);copy('hudHint',pendingAction?'Check preview to approve':intentState?'Follow the prompt below':tracked?'Mouth one supported action word':'Bring your face back into view');
 }
+
 function localDate(s){
   const bits=s.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/)?.slice(1).map(Number);
   if(!bits)return null;
@@ -797,15 +920,20 @@ async function runAction(cmd){
   }finally{if(actionJob===job)actionJob=null;}
 }
 $('action').addEventListener('change',()=>{invalidateSelection();showFields();presentActions(performance.now());});
+$('manualActions').querySelector('summary').addEventListener('click',()=>{if(intentState)exitIntent('Intent canceled. Manual controls are available.');else if($('manualActions').open){if(pendingAction)cancelAction('Manual preview closed. Nothing ran.');$('action').value='';showFields();presentActions(performance.now());}});
+$('manualActions').addEventListener('toggle',()=>{if(intentState){showFields();return;}if(!$('manualActions').open){if(pendingAction)cancelAction('Manual preview closed. Nothing ran.');$('action').value='';}showFields();presentActions(performance.now());});
+$('agentNext').addEventListener('click',continueIntent);
+$('agentBack').addEventListener('click',()=>{if(intentState?.phase==='collect'&&intentState.index>0){intentState.index--;renderIntent();}});
+$('agentCancel').addEventListener('click',()=>exitIntent('Canceled. Nothing ran.'));
 for(const id of ['recipient','subject','message','eventTitle','eventStart','eventEnd','weatherLocation','watchlist','placeInput','musicInput','noteText']){
   $(id).addEventListener('input',invalidateSelection);$(id).addEventListener('change',invalidateSelection);
 }
 $('watchlist').addEventListener('input',()=>{saved.watchlist=$('watchlist').value;if(!saveLocal())copy('actionStatus','Watchlist is available for this visit only; browser storage is unavailable.');});
 $('previewCmd').addEventListener('click',()=>previewAction());
-$('cancelCmd').addEventListener('click',()=>cancelAction('Canceled. Nothing ran.'));
+$('cancelCmd').addEventListener('click',()=>intentState?exitIntent('Canceled. Nothing ran.'):cancelAction('Canceled. Nothing ran.'));
 $('approveCmd').addEventListener('click',()=>approvePreview());
 $('switchMode').addEventListener('click',()=>{
-  cancelAction('');clearResult();practiceMode=!practiceMode;selectTrainingWords();
+  if(intentState)exitIntent('Intent canceled.');cancelAction('');clearResult();practiceMode=!practiceMode;selectTrainingWords();
   demo=emptyDemo();$('demoArea').hidden=!practiceMode;
   copy('switchMode',practiceMode?'Return to action words':'Switch to color practice');
   copy('actionStatus',practiceMode?'Color practice is on. You can still use the action menu.':'Mouth an action word or choose an action on screen.');
@@ -816,7 +944,8 @@ $('saveContact').addEventListener('click',()=>{
   if(!name||(!phone&&!email)||rawPhone&&!validPhone(phone)||email&&!validEmail(email)){copy('contactStatus','Enter a name and a valid phone number or email. Use an international country code when needed.');return;}
   if(saved.contacts.length>=10){copy('contactStatus','This prototype holds up to 10 contacts. Remove one before adding another.');return;}
   invalidateSelection();const entry={id:crypto.randomUUID(),name,phone,email};saved.contacts.push(entry);refreshContacts();
-  if(isCommunication(currentAction())&&entry[contactMethod(currentAction())])$('recipient').value=entry.id;
+  if(!intentState&&isCommunication(currentAction())&&entry[contactMethod(currentAction())])$('recipient').value=entry.id;
+  if(intentState?.phase==='collect'&&intentState.steps[intentState.index]?.group==='recipientField')renderIntent();
   for(const id of ['contactName','contactPhone','contactEmail'])$(id).value='';
   copy('contactStatus',saveLocal()?'Contact added on this device.':'Contact added for this visit only; browser storage is unavailable.');
 });
@@ -838,7 +967,7 @@ $('clearLocal').addEventListener('click',()=>{
   for(const id of ['watchlist','placeInput','musicInput','noteText'])$(id).value='';describeSaved();refreshContacts();copy('actionStatus',done?'Saved data and note draft cleared.':'The current entries were cleared; browser storage could not be checked.');
 });
 addEventListener('pagehide',()=>{if(agendaAccess.configured)agendaAccess.forget();clearResult();});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(currentAction()==='agenda'){if(pendingAction?.cmd.a==='agenda')cancelAction('The page was hidden. Preview again.');clearResult();}else if($('actionResult').querySelector('iframe'))clearResult();}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(intentState)exitIntent('Page hidden. Intent canceled.');if(currentAction()==='agenda'){if(pendingAction?.cmd.a==='agenda')cancelAction('The page was hidden. Preview again.');clearResult();}else if($('actionResult').querySelector('iframe'))clearResult();}});
 showFields();refreshContacts();
 
 present();
