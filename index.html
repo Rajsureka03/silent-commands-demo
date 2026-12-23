@@ -5,6 +5,7 @@ html{scrollbar-width:none} :root{color-scheme:light;--paper:#f6f2eb;--card:#fffd
 .install-guide{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;padding:14px 16px;margin:0 0 18px;background:var(--pale);border:1px solid #aabfb0;border-radius:15px}.install-guide img{width:48px;height:48px;border-radius:12px}.install-guide h2{margin:0 0 5px}.install-guide p,.install-guide ol{margin:0 0 8px}.install-guide ol{padding-left:1.25rem}.install-buttons{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.install-guide button.secondary,#showInstall{border-color:#7b9e90}.install-footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.install-footer p{flex:1 1 35ch;margin:0}
 .start-options{margin:0 0 17px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 15px}.start-options .row{margin-top:0}.start-options .note{margin:8px 0 0}.start-options a{color:var(--accent);font-weight:650}.start-options button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:white}.review .row{margin-top:10px}
 .agent-card{padding:14px 16px;margin:0 0 12px;background:#f1f6ef;border:1px solid #c3d9cb;border-radius:13px}.agent-card h2{margin:5px 0 5px;line-height:1.2}.agent-card p{margin:0}.agent-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px}.agent-local{font-size:.72rem;font-weight:650;color:var(--accent)}.agent-error{color:var(--warn);font-weight:650}.commands>[hidden],.agent-card>[hidden],.fields [hidden]{display:none!important}.commands .action-status{min-height:auto}.commands .fields{margin-top:.45rem}.commands details.local:has(#action) .fields{margin-bottom:.3rem}.agent-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.light-controls{margin:0 0 .35rem}.light-controls:not(:has(button:not([hidden]))){display:none}.camera-panel[data-fill="true"]{background:#fff;border-color:#e6e9e5}.camera-panel[data-fill="true"] .view{background:#fff;padding:10px 10% 24px;border:0;box-shadow:none}.camera-panel[data-fill="true"] .camera-feed{background:#142e2a;border-radius:10px;overflow:hidden}.camera-panel[data-fill="true"] .hud{margin-inline:auto}.camera-panel[data-fill="true"] #fillLight{color:#fff;background:#216557;border-color:#216557}.camera-panel[data-fill="true"] #lightHelp{color:#263934}
 </style></head><body><main>
 <header><span class="label">Silent intent assistant</span><h1>Silent Commands</h1><p>Mouth what you want to do. I’ll ask for what’s missing and show you the exact action before anything runs.</p></header>
 <section id="installGuide" class="install-guide" aria-labelledby="installTitle" hidden><img src="./icons/app-192.png" alt="" width="48" height="48"><div>
@@ -17,6 +18,8 @@ html{scrollbar-width:none} :root{color-scheme:light;--paper:#f6f2eb;--card:#fffd
 <section class="start-options" aria-label="Choose how to start"><div class="row"><button type="button" id="quickStart" class="secondary" aria-pressed="true">Quick start</button><button type="button" id="trainStart" class="secondary" aria-pressed="false">Train for accuracy</button></div><p id="startDescription" class="note" aria-live="polite">Start the camera and try a supported cue without training. Starter matches are guesses; you choose whether they’re right.</p><p class="note"><a href="#cameraPanel">Go to camera</a></p></section>
 <div class="layout"><section class="panel camera-panel" id="cameraPanel" aria-label="Camera and calibration">
 <div class="camera-toolbar"><h2>Camera</h2><button type="button" id="camera">Start camera</button></div>
+<div class="row light-controls"><button type="button" id="fillLight" class="secondary" aria-pressed="false" hidden>Turn on screen light</button></div>
+<p class="note" id="lightHelp" hidden>In a dark room, use steady light from your screen. Raise your phone’s brightness if needed. It does not use the flash.</p>
 <div class="view" id="view" data-on="false"><div class="camera-feed"><video id="video" autoplay playsinline muted aria-label="Front camera preview"></video><div class="reticle" aria-hidden="true"><i></i></div></div><div class="placeholder"><svg aria-hidden="true" width="68" height="48" viewBox="0 0 68 48" fill="none"><path d="M9 24c11-8 17-14 24-8 8-6 15 0 26 8-7 6-17 13-25 13S17 30 9 24Zm0 0c18 4 32 4 50 0" stroke="#c8edc9" stroke-width="1.5" stroke-linejoin="round"/><path d="M1 14V3h12m42 0h12v11M1 34v11h12m42 0h12V34" stroke="#a7d1b7" stroke-width="1.5"/></svg>Front camera is off</div></div><div class="hud" id="hud" hidden aria-hidden="true"><span id="hudColor" class="hud-swatch"></span><span><strong id="hudMatch"></strong><small id="hudHint"></small></span></div>
 <div class="status" role="status"><span class="badge" id="badge" data-alert="false">Camera off</span><span id="tracking">Use light from in front of you.</span></div>
 <div class="window" aria-live="polite"><span class="label" id="phase">01 / Set up</span><br><strong id="prompt">Start with your face centered</strong><div id="detail" class="note">Keep your whole face in view and relax your lips.</div></div>
@@ -265,6 +268,36 @@ const colors=['#457765','#a75735','#4b688d','#90618e'];
 const emptyDemo=()=>({color:0,until:0,note:'In Live mode, mouth POP to change the color.'});
 const video=$('video'), cc=document.createElement('canvas'); cc.width=64;cc.height=48;
 const ctx=cc.getContext('2d',{willReadFrequently:true}); video.muted=true;
+const lightCanvas=document.createElement('canvas');
+const lightCtx=lightCanvas.getContext('2d',{willReadFrequently:true});
+const lightHistogram=new Uint16Array(256);let lightMode='normal',lightGain=0,lightOffset=0,fill=false;
+function measureLight(rgba,hist=lightHistogram){
+  hist.fill(0);let sum=0;const count=rgba.length>>2;
+  for(let i=0;i<rgba.length;i+=4){const y=(54*rgba[i]+183*rgba[i+1]+19*rgba[i+2]+128)>>8;hist[y]++;sum+=y;}
+  function quantile(part){const target=Math.max(1,Math.ceil(count*part));let n=0;for(let y=0;y<256;y++){n+=hist[y];if(n>=target)return y;}return 0;}
+  return {mean:sum/Math.max(1,count),p10:quantile(.10),p90:quantile(.90)};
+}
+function lightLevel({mean,p10,p90},previous){
+  // Enhancement cannot recover detail that the sensor did not record.
+  if(mean<13||p90<22||(mean<42&&p90-p10<10))return 'dark';
+  return mean<(previous==='dim'?55:45)?'dim':'normal';
+}
+function mapDim(rgba,gain,offset){
+  const lut=Uint8ClampedArray.from({length:256},(_,x)=>x*gain+offset);
+  for(let i=0;i<rgba.length;i+=4){rgba[i]=lut[rgba[i]];rgba[i+1]=lut[rgba[i+1]];rgba[i+2]=lut[rgba[i+2]];}
+}
+function lowLightSource(c){
+  const scale=Math.min(1,384/Math.max(video.videoWidth,video.videoHeight));
+  const w=Math.max(1,Math.round(video.videoWidth*scale)),h=Math.max(1,Math.round(video.videoHeight*scale));
+  if(!lightCtx||!video.videoWidth||!video.videoHeight)return null;
+  if(lightCanvas.width!==w||lightCanvas.height!==h){lightCanvas.width=w;lightCanvas.height=h;}
+  lightCtx.drawImage(video,0,0,w,h);const frame=lightCtx.getImageData(0,0,w,h);
+  const gain=clamp(112/(c.p90-c.p10),1.25,3.3),offset=clamp(13-c.p10*gain,-43,12);
+  lightGain=lightGain?lightGain*.84+gain*.16:gain;lightOffset=lightOffset*.84+offset*.16;
+  mapDim(frame.data,lightGain,lightOffset);lightCtx.putImageData(frame,0,0);return lightCanvas;
+}
+function setScreenFill(on){fill=!!on;$('cameraPanel').dataset.fill=String(fill);$('fillLight').setAttribute('aria-pressed',String(fill));copy('fillLight',fill?'Turn off screen light':'Turn on screen light');}
+$('fillLight').addEventListener('click',()=>{if(stream?.active)setScreenFill(!fill);});
 let task,stream,generation=0,mode='off',bank=emptyBank(),index=0,stable=[],neutral,gate,tracked=false,trackingDegraded=false;
 let recording=null,previousVideo=-1,lastFrame=-Infinity,lastMatch=-Infinity,match=null,demo=emptyDemo(),banner='',startText='';
 let lists=[],doPractice=false,preferredTraining=false;
@@ -293,6 +326,7 @@ function present(){
   $('quickStart').setAttribute('aria-pressed',String(!preferredTraining));$('trainStart').setAttribute('aria-pressed',String(preferredTraining));
   copy('startDescription',preferredTraining?'Choose practice words, start the camera, then record three samples per word. You can stop practice and use the same actions at any time.':'Start the camera and try a supported cue without training. Starter matches are guesses; you choose whether they’re right.');
   $('camera').disabled=mode==='loading';copy('camera',mode==='loading'?'Starting camera…':stream?'Stop camera':'Start camera');
+  $('fillLight').hidden=!stream?.active;$('lightHelp').hidden=!stream?.active||(!fill&&lightMode==='normal');
   $('practice').hidden=mode!=='teach'&&!(mode==='rest'&&doPractice);
   $('finishPractice').hidden=practiceMode||!doPractice||!['rest','teach'].includes(mode);
   $('practice').disabled=!!recording || !tracked;
@@ -300,6 +334,7 @@ function present(){
   $('reset').hidden=mode!=='live';$('reset').disabled=!!recording;copy('reset',practiceMode?'Recalibrate':'Improve accuracy');
   const [phase,title,detail]= mode==='off'?['Optional camera','Start the camera for silent commands',startText||(preferredTraining?'Choose words below, then start the camera to practice.':'You can choose and approve actions without it.')]:
     mode==='loading'?['01 / Set up','Starting the camera',startText||'Allow camera access when your browser asks.']:
+    (lightMode==='dark'||$('badge').textContent==='Too dark to see')?['Camera paused','I can’t see your mouth yet','Use screen light or more light. You can still use manual actions.']:
     mode==='rest'?['01 / Set up',doPractice?'Set your neutral pose':'Getting ready',banner||(doPractice?'Face the camera with relaxed lips, then tap Set neutral pose.':'Face the camera and relax your lips for a moment. No word practice is required.')]:
     mode==='teach'?['02 / Practice',`Mouth ${cue.label} · sample ${bank[cue.key].length+1} of 3`,banner||cue.tip]:
     ['03 / Live',practiceMode?'Mouth a cue when you’re ready':'Mouth an action word silently',banner||'Pause with relaxed lips between cues. Starter guesses are experimental; check the preview.'];
@@ -309,7 +344,7 @@ function present(){
   if(demo.until && now>=demo.until){demo={...demo,until:0,note:'Reset timed out. The color did not change.'};}
   if(mode!=='live'){copy('detected','Waiting for calibration');copy('match','Match strength is relative to your samples, not an accuracy score.');}
   else if(!tracked){copy('detected','Paused');copy('match','No action while tracking is lost.');}
-  else if(match && now-lastMatch<2200){copy('detected',match.key?(practiceMode?demoCues:actionCues).find(c=>c.key===match.key)?.label||match.key:'No match');copy('match',match.key?match.strength==='Guess'?(match.degraded?'Best guess from partial tracking. Check the preview.':'Starter guess. Check the preview.'):`${match.strength} match to your samples`:'No action taken. Try the cue again.');}
+  else if(match && now-lastMatch<2200){copy('detected',match.key?(practiceMode?demoCues:actionCues).find(c=>c.key===match.key)?.label||match.key:'No match');copy('match',match.key?match.strength==='Guess'?(match.dim?'Best guess in dim light. Check the preview.':match.degraded?'Best guess from partial tracking. Check the preview.':'Starter guess. Check the preview.'):`${match.strength} match to your samples`:'No action taken. Try the cue again.');}
   else {copy('detected','Ready');copy('match','Waiting for a mouth movement.');}
   $('hud').hidden=mode!=='live';$('hudColor').style.backgroundColor=colors[demo.color];
   presentActions(now);
@@ -324,6 +359,7 @@ function stop(message=''){
   else if(pendingAction)cancelAction('Camera stopped. Preview canceled.');
   if(actionJob){clearResult();copy('actionStatus','Lookup canceled because the camera stopped.');}
   generation++; if(stream){stream.getTracks().forEach(tr=>tr.stop());stream=null;}
+  setScreenFill(false);lightMode='normal';lightGain=0;lightOffset=0;if(lightCtx)lightCtx.clearRect(0,0,lightCanvas.width,lightCanvas.height);
   video.pause();video.srcObject=null; $('view').dataset.on='false';$('view').style.removeProperty('--feed-aspect');
   startText=message;mode='off';gate=null;recording=null;stable=[];bank=emptyBank();index=0;match=null;demo=emptyDemo();
   setTracking('Camera off','Use light from in front of you.');present();
@@ -382,14 +418,27 @@ function lost(label,info){
 }
 function tick(now){
   if(!ctx)return lost('Camera unavailable','This browser could not inspect the camera image.');
-  ctx.drawImage(video,0,0,64,48);const image=ctx.getImageData(17,10,30,29).data;let brightness=0;
-  for(let j=0;j<image.length;j+=4)brightness+=image[j]*.2126+image[j+1]*.7152+image[j+2]*.0722;
-  if(brightness/(image.length/4)<34)return lost('Too dark','Face a lamp or window and try again.');
-  const face=task.detectForVideo(video,now).faceLandmarks;
-  const f=faceFeatures(face[0],video.videoWidth,video.videoHeight,mode==='live'&&!practiceMode,neutral);
-  if(!f)return lost('Not tracking','Keep your eyes and mouth visible and face the camera.');
-  const features=f.values;trackingDegraded=f.partial;
-  setTracking(f.partial?'Partial tracking':'Tracking',f.partial?'Best guesses only. Center your whole face for a clear silent YES.':'Face in view.',true,f.partial);
+  ctx.drawImage(video,0,0,64,48);const c=measureLight(ctx.getImageData(17,10,30,29).data);
+  const nextLight=lightLevel(c,lightMode);
+  if(nextLight!==lightMode){
+    const wasTraining=doPractice||practiceMode;lightMode=nextLight;lightGain=0;lightOffset=0;
+    // Never carry a camera-driven approval or a neutral pose across a light-regime change.
+    if(nextLight!=='dark')resetCalibration(wasTraining);
+    else if(intentState)exitIntent('Too dark to see. Nothing ran.');
+  }
+  if(lightMode==='dark'){
+    if(intentState)exitIntent('Too dark to see. Nothing ran.');
+    return lost('Too dark to see','Mouth tracking is paused. Turn on screen light, raise screen brightness, or move closer to a light.');
+  }
+  const dim=lightMode==='dim';
+  const source=dim?lowLightSource(c):video;
+  if(!source)return lost('Too dark to see','No usable camera detail. Turn on screen light or move closer to light.');
+  const face=task.detectForVideo(source,now).faceLandmarks;
+  const f=faceFeatures(face[0],dim?source.width:video.videoWidth,dim?source.height:video.videoHeight,mode==='live'&&!practiceMode,neutral);
+  if(!f)return lost(dim&&!face.length?'Too dark to see':'Not tracking',dim&&!face.length?'No clear face in the dim image. Try screen light or move closer to light.':'Move a little closer, face the screen, and keep your eyes and mouth visible.');
+  const features=f.values;trackingDegraded=f.partial||dim;
+  setTracking(dim?'Dim light · assisted':f.partial?'Partial tracking':'Tracking',dim?'I can suggest a cue, but use a tap to approve. Use more light for practice or silent YES.':f.partial?'Best guesses only. Center your whole face for a clear silent YES.':'Face in view.',true,trackingDegraded);
+  if(dim&&doPractice){stable=[];recording=null;banner='Use screen light or brighter light to record a clean practice sample.';return;}
   if(mode==='rest'){
     if(f.partial){stable=[];recording=null;banner='Fit your whole face in view for calibration.';return;}
     if(!recording&&!doPractice)recording={start:now};
@@ -419,10 +468,10 @@ function tick(now){
     if(index>=cues.length){mode='live';doPractice=false;lastMatch=-Infinity;banner='';if(!practiceMode)copy('actionStatus','Ready. Try a trained silent command.');return;}
     banner=`${current.label} sample saved. ${cues[index].tip}`;return;
   }
-  const event=gate.feed(features,now,f.partial);
+  const event=gate.feed(features,now,f.partial||dim);
   if(event&&now-lastMatch>425){
-    lastMatch=now;match=classify(event,bank,!practiceMode)||{};
-    if(match.key){if(practiceMode)demo=handleDemo(demo,match.key,now);else receiveCue({...match,sample:event},now);}
+    lastMatch=now;match={...(classify(event,bank,!practiceMode)||{}),dim};
+    if(match.key){if(practiceMode)demo=handleDemo(demo,match.key,now);else receiveCue({...match,sample:event,dim},now);}
   }
 }
 $('camera').addEventListener('click',()=>stream?stop():void start());
@@ -621,7 +670,7 @@ function previewAction(now=performance.now(),cue=null){
     const cmd=Object.freeze(snapshotAction());if(cmd.a==='photo'&&(!stream?.active||video.readyState<2))throw new Error('Start the camera before taking a photo.');
     clearTimeout(previewTimer);const duration=cue&&!intentState?14500:30000;
     pendingAction={cmd,cue,earliest:now+650,until:now+duration};previewTimer=setTimeout(()=>expirePreview(),duration);
-    const caution=cue&&cue.strength!=='Strong'?(cue.degraded?'Best guess from partial tracking. Confirm only if this is right.\n\n':cue.starter?'Starter guess. Confirm only if this is right.\n\n':'Tentative match. Confirm only if this is right.\n\n'):'';
+    const caution=cue&&cue.strength!=='Strong'?(cue.dim?'Best guess in dim light. Confirm only if this is right.\n\n':cue.degraded?'Best guess from partial tracking. Confirm only if this is right.\n\n':cue.starter?'Starter guess. Confirm only if this is right.\n\n':'Tentative match. Confirm only if this is right.\n\n'):'';
     copy('reviewTitle',cmd.title);copy('reviewText',caution+cmd.detail);copy('reviewHint',cmd.a==='agenda'?'Tap Yes, approve near this calendar preview. Calendar reads do not use camera approval.':personalYes()&&mode==='live'?'Tap Yes, approve or silently mouth your trained YES.':mode==='live'?'Tap Yes, approve. To use silent YES, first teach it in Train for accuracy.':'Tap Yes, approve to proceed, or Cancel.');
     $('reviewCmd').hidden=false;$('cancelCmd').hidden=false;document.body.dataset.review='yes';copy('actionStatus','Check the action and destination before approving.');
     gate?.reset();
@@ -666,7 +715,7 @@ function renderIntent(move=false){
   let stage='01 / Ready',title='Start with a silent cue',prompt='Start the camera, then mouth one supported command. Try TEXT, CALL or WEATHER.';
   if(choose){
     stage='02 / Check the match';title=g.choices.length>1?'Which command did you mean?':'Did I get that right?';
-    prompt=g.cue.degraded?'I only saw part of your face. Choose a match or try the cue again.':g.cue.starter?'This is a starter guess. Choose a match or try again.':'I’m not sure about that cue. Choose a match or try again.';
+    prompt=g.cue.dim?'The room is dim. Choose a match or try the cue again.':g.cue.degraded?'I only saw part of your face. Choose a match or try the cue again.':g.cue.starter?'This is a starter guess. Choose a match or try again.':'I’m not sure about that cue. Choose a match or try again.';
     for(const key of g.choices){const btn=make('button',captureLabels[key]);btn.type='button';btn.addEventListener('click',()=>beginIntent(key,key===g.cue.key?g.cue:null));$('agentChoices').append(btn);}
     const again=make('button','Try again');again.type='button';again.className='secondary';again.addEventListener('click',()=>exitIntent('Nothing ran. Try mouthing the command again.'));$('agentChoices').append(again);
   }else if(collect){

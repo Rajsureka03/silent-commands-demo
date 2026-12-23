@@ -15,6 +15,8 @@ After an online visit finishes caching the app, its camera and practice flow can
 - **Train for accuracy:** Choose practice words and record three clear, matching samples per word. If a take is faint, off-center or unlike the others, the app explains what to retry. Your camera and examples stay on this device. You can skip or stop practice and use **Use manual actions instead** anytime.
 - The assistant asks one question at a time when a detail is missing. It shows an exact, frozen preview. Tap **Yes, approve**, or use a clear trained silent YES for supported actions. Early, starter or partial YES never runs an action. Cancel with NO or the Cancel button. Approved drafts still have to be opened, checked and sent or saved by you in the destination app.
 
+In a dim room, try **Turn on screen light** after starting the camera. It uses a steady bright screen, not a flash or an automatic brightness change. The app can enhance usable dim frames on-device, but you must tap to approve in that mode. If it cannot see your face, camera cues pause. A camera cannot recover information from a completely dark frame.
+
 Supported action words: CALL, TEXT, EMAIL, CALENDAR, NAVIGATE, MUSIC, NOTE, REMINDER, WEATHER, PHOTO, NEWS, INVESTMENTS. The old four-cue Color practice is still available under optional camera practice.
 
 - CALL and TEXT open Phone or Messages; SMS prefill can vary. EMAIL opens Gmail compose with a default mail-app fallback. Nothing sends on its own.
