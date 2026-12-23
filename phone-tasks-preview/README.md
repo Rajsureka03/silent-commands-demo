@@ -1,0 +1,15 @@
+# Silent Commands | Phone tasks preview
+
+Choose hand gestures or silent mouth cues to start a text draft, email draft, or weather check. The camera starts only when you tap Start, and the two input modes run separately. The gesture never fills a recipient, writes a message, opens an app, sends a message, or requests weather. It proposes a task. You must accept the task, provide its details, review them, and tap the specific handoff. The camera stops while you review a task. Choose a task by touch when you don't want to use the camera.
+
+- **Hands:** Keep both hands out of frame briefly; hold one pose for about a second, then lower it. Thumbs up selects text, two-finger V selects email, and one finger up selects weather.
+- **Mouth:** Use good light. Relax your mouth for calibration, then repeat TEXT, EMAIL and WEATHER three times each. On every recording, wait for Go and return to a relaxed pose after mouthing the word. Practice stays in this tab and clears when it is closed. It doesn't reuse or modify the existing mouth demo's saved cues. Trained matches can still be wrong; keep the review step.
+- **Text:** Type one phone number including country code, and your message. Review it, copy it, then open Messages, paste, verify the conversation and send yourself. Apple's documented SMS link opens the number without filling the body: https://developer.apple.com/library/archive/featuredarticles/iPhoneURLScheme_Reference/SMSLinks/SMSLinks.html
+- **Email:** Type a single address, subject and message. The configured mail app may fill the reviewed draft using a `mailto:` link. Check the sending account and recipient in the mail app before tapping Send. The page offers copy/paste for long drafts. https://developer.apple.com/library/archive/featuredarticles/iPhoneURLScheme_Reference/MailLinks/MailLinks.html
+- **Weather:** Choose one of six starter cities. After you approve, the browser sends the city's public coordinates to Open-Meteo and shows the result. No GPS permission required. The free API is for noncommercial use, subject to terms at https://open-meteo.com/en/terms. Data from Open-Meteo (https://open-meteo.com/), CC BY 4.0; temperatures are rounded, and condition codes are presented as descriptions.
+
+## Run and test
+
+From this directory run `python3 -m http.server 8765 --bind 127.0.0.1`, then open `http://127.0.0.1:8765/phone-tasks-preview/` in a current desktop browser. Phone camera access needs a standalone HTTPS deployment. There is no sign-in, microphone, recording, telemetry, or draft storage. Copy is the only feature that writes to the system clipboard, and only after you tap the button. No real contacts or test photos are part of this package. MediaPipe runtime and models are bundled; runtime licenses are in `phone-tasks-preview/assets/MEDIAPIPE-LICENSE.txt`.
+
+Run `node --test` to verify draft construction, hand gating, and synthetic mouth feature recognition. Browser integration was tested with synthetic information and simulated camera frames. Opening a real native composer and human recognition on physical devices have not been verified. Don't use these fixture results as a real-world accuracy rate.
