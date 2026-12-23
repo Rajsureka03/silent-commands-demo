@@ -1,6 +1,6 @@
 # Read-only Google Calendar pilot for Silent Commands
 
-December 23, 2026. Local scaffold only. The public site is unchanged. Do not publish connected Calendar access until the checks below are complete.
+December 23, 2026. This optional pilot is for the creator of the Personal-mode Google OAuth project. Other app users cannot connect a Google account through this client.
 
 ## Recommended order
 
