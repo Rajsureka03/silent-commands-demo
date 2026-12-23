@@ -27,11 +27,11 @@ export function calendarAccess({clientId,oauth=()=>globalThis.google?.accounts?.
     ++epoch;popup=false;grant=null;clearTimeout(timer);clearTimeout(popupTimer);active?.abort();active=null;
     onState({status:'disconnected',message});
   }
-  function connect(){
+  function connect({reuse=false}={}){
     if(!configured)throw new Error('Google Calendar access has not been set up.');
     if(popup)return;
     const google=oauth();if(!google?.initTokenClient)throw new Error('Open Google authorization first.');
-    clear('Choose your account in the Google window.');
+    clear(reuse?'Checking your earlier permission with Google.':'Choose your account in the Google window.');
     const version=epoch;popup=true;
     const reject=(msg)=>{if(version===epoch)clear(msg);};
     popupTimer=setTimeout(()=>reject('Google authorization timed out. Try again.'),120000);
@@ -54,7 +54,7 @@ export function calendarAccess({clientId,oauth=()=>globalThis.google?.accounts?.
         error_callback:err=>reject(err?.type==='popup_failed_to_open'?'The Google window was blocked. Try in Safari or Chrome and allow the popup.':'The Google window closed or failed. You can try again.')
       });
       // This must be called directly by the Connect click, not after an await.
-      client.requestAccessToken({prompt:'select_account',include_granted_scopes:false});
+      client.requestAccessToken({prompt:reuse?'':'select_account',include_granted_scopes:false});
     }catch{reject('Google authorization could not start. Try again in your browser.');}
   }
   async function disconnect(){

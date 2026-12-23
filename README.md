@@ -19,6 +19,8 @@ In a dim room, try **Turn on screen light** after starting the camera. It uses a
 
 Under **Local contacts** → **Import selected contacts**, choose a contact from a supported phone browser picker (such as Chrome on Android), a local `.vcf` contact file, or a separate read-only **Google Contacts** search. This site cannot read the iPhone Contacts database directly. On Google Contacts, a search runs only after you tap Search; review and copy a selected name and number or email to this browser. Contacts are not written back to Google or the phone. Google access expires with the tab; chosen local copies remain until removed. Gmail opens a compose screen and does not get account API access. `tel:` and `sms:` open system apps, never place a call or send a message themselves. Some Messages apps may omit the prefilled body; copy it from the approved result and paste it there.
 
+For Calendar and Google Contacts separately, you can turn on **Remember quick reconnect on this browser**. Opening a remembered panel makes the reconnect button ready. Tap it to ask Google to reuse earlier permission. The app saves only the preference, not an account identifier or access token. Google can still ask you to sign in or grant access. Nothing is read automatically. Uncheck it or use Disconnect to turn it off.
+
 Supported action words: CALL, TEXT, EMAIL, CALENDAR, NAVIGATE, MUSIC, NOTE, REMINDER, WEATHER, PHOTO, NEWS, INVESTMENTS. The old four-cue Color practice is still available under optional camera practice.
 
 - CALL and TEXT open Phone or Messages; SMS prefill can vary. EMAIL opens Gmail compose with a default mail-app fallback. Nothing sends on its own.

@@ -7,6 +7,7 @@ html{scrollbar-width:none} :root{color-scheme:light;--paper:#f6f2eb;--card:#fffd
 .agent-card{padding:14px 16px;margin:0 0 12px;background:#f1f6ef;border:1px solid #c3d9cb;border-radius:13px}.agent-card h2{margin:5px 0 5px;line-height:1.2}.agent-card p{margin:0}.agent-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px}.agent-local{font-size:.72rem;font-weight:650;color:var(--accent)}.agent-error{color:var(--warn);font-weight:650}.commands>[hidden],.agent-card>[hidden],.fields [hidden]{display:none!important}.commands .action-status{min-height:auto}.commands .fields{margin-top:.45rem}.commands details.local:has(#action) .fields{margin-bottom:.3rem}.agent-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .light-controls{margin:0 0 .35rem}.light-controls:not(:has(button:not([hidden]))){display:none}.camera-panel[data-fill="true"]{background:#fff;border-color:#e6e9e5}.camera-panel[data-fill="true"] .view{background:#fff;padding:10px 10% 24px;border:0;box-shadow:none}.camera-panel[data-fill="true"] .camera-feed{background:#142e2a;border-radius:10px;overflow:hidden}.camera-panel[data-fill="true"] .hud{margin-inline:auto}.camera-panel[data-fill="true"] #fillLight{color:#fff;background:#216557;border-color:#216557}.camera-panel[data-fill="true"] #lightHelp{color:#263934}
 #contactImport{margin:.65rem 0 0;padding:.6rem .7rem;background:#f5f8f2;border:1px solid #d6e4d5;border-radius:12px}#contactImport summary{overflow-wrap:anywhere}#contactCandidates{padding-left:0;list-style:none}#contactCandidates button{max-width:100%;overflow-wrap:anywhere;text-align:left}#contactImport [hidden]{display:none!important}#contactImport :is(label,p){overflow-wrap:anywhere}
+.remember-choice{display:flex;gap:.55rem;align-items:center;font-weight:650;margin-top:.6rem}.remember-choice input{width:1.25rem;height:1.25rem;accent-color:var(--accent);flex:none}.remember-choice+ p{margin:.25rem 0 .5rem}
 </style></head><body><main>
 <header><span class="label">Silent intent assistant</span><h1>Silent Commands</h1><p>Mouth what you want to do. I’ll ask for what’s missing and show you the exact action before anything runs.</p></header>
 <section id="installGuide" class="install-guide" aria-labelledby="installTitle" hidden><img src="./icons/app-192.png" alt="" width="48" height="48"><div>
@@ -65,16 +66,18 @@ html{scrollbar-width:none} :root{color-scheme:light;--paper:#f6f2eb;--card:#fffd
 <details class="local" id="googleContactsPanel"><summary>Search Google Contacts (optional)</summary>
 <p class="note">Google will ask separately for read-only Contacts permission. Nothing is read until you tap Search. The search is sent to Google. Only entries you choose and copy are saved.</p>
 <div class="row"><button type="button" class="secondary" id="googleContactEnable">Enable Google Contacts</button><button type="button" id="googleContactConnect" hidden>Choose a Google account</button><button type="button" class="secondary" id="googleContactDisconnect" hidden>Disconnect in this tab</button></div>
-<p class="note" id="googleContactsStatus" role="status"></p>
+<label class="remember-choice"><input type="checkbox" id="rememberGoogleContacts"> Remember quick reconnect on this browser</label><p class="note" id="rememberGoogleContactsNote">This saves only your choice, not an account name or access token.</p>
+<div class="row"><button type="button" class="secondary" id="googleContactChooser" hidden>Show Google account chooser</button></div><p class="note" id="googleContactsStatus" role="status"></p>
 <div id="googleContactSearchBox" hidden><form class="fields" id="googleContactForm"><label>Search by name, phone or email<input type="search" id="googleContactQuery" maxlength="80" autocomplete="off"></label><div class="row"><button type="submit">Search Google Contacts</button></div></form></div>
 <p class="note">To remove Google's permission entirely, use <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer">Google Account connections</a>. This can also disconnect Calendar. Local copies stay until you remove them.</p>
 </details>
 <p class="note" id="contactImportStatus" role="status"></p><ul id="contactCandidates" hidden></ul>
 <section class="review" id="contactReview" aria-label="Review imported contact" hidden><strong>Review contact before copying</strong><div class="fields"><label>Name<input id="reviewContactName" maxlength="45" autocomplete="off"></label><label>Phone to copy<select id="reviewContactPhone"></select></label><label>Email to copy<select id="reviewContactEmail"></select></label></div><p class="note" id="chooseContactReview" role="status"></p><div class="row"><button type="button" id="copyReviewedContact">Copy to Local contacts</button><button type="button" class="secondary" id="cancelContactReview">Cancel</button></div></section>
 </details></details>
-<details id="calendarConnectPanel" class="local" hidden><summary>Connect Google Calendar (optional)</summary><p class="note">Read up to 12 events from your primary Google Calendar over the next seven days. Google asks you which account to connect. The connection lasts in this tab only. Nothing is loaded until you preview and approve the agenda action. Disconnect and revoke can also remove this app’s Google Contacts permission.</p>
-<div class="row"><button id="calendarEnable" class="secondary" type="button">Enable Google connection</button><button id="calendarConnect" type="button" hidden>Choose a Google account</button><button id="calendarDisconnect" class="secondary" type="button" hidden>Disconnect and revoke</button><button id="calendarAgenda" class="secondary" type="button" hidden>Read upcoming events</button></div><p id="calendarConnectionStatus" class="note" role="status"></p><p class="note">You can manage permission anytime in <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer">Google Account connections</a>.</p></details>
-<details class="local"><summary>Privacy and stored data</summary><p class="note">Contacts, watchlist, saved place and music link are stored in this browser. Other pages on the same GitHub Pages origin can access that browser storage. Notes, drafts, camera frames and calibration aren't saved by the page. Lookups contact the named provider only after approval. Google and music handoffs share the previewed details with that service only when you tap the approved link. Don't save private details on a shared device.</p><button id="clearLocal" type="button" class="secondary">Clear saved data and note draft</button></details>
+<details id="calendarConnectPanel" class="local" hidden><summary>Connect Google Calendar (optional)</summary><p class="note">Read up to 12 events from your primary Google Calendar over the next seven days. Google handles account selection and permission. Live access lasts in this tab only. Nothing is loaded until you preview and approve the agenda action. Disconnect and revoke can also remove this app’s Google Contacts permission.</p>
+<div class="row"><button id="calendarEnable" class="secondary" type="button">Enable Google connection</button><button id="calendarConnect" type="button" hidden>Choose a Google account</button><button id="calendarDisconnect" class="secondary" type="button" hidden>Disconnect and revoke</button><button id="calendarAgenda" class="secondary" type="button" hidden>Read upcoming events</button></div><label class="remember-choice"><input type="checkbox" id="rememberGoogleCalendar"> Remember quick reconnect on this browser</label><p class="note" id="rememberGoogleCalendarNote">This saves only your choice, not an account name or access token.</p>
+<div class="row"><button type="button" class="secondary" id="calendarChooser" hidden>Show Google account chooser</button></div><p id="calendarConnectionStatus" class="note" role="status"></p><p class="note">You can manage permission anytime in <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer">Google Account connections</a>.</p></details>
+<details class="local"><summary>Privacy and stored data</summary><p class="note">Contacts, watchlist, saved place, music link and opted-in quick reconnect choices are stored in this browser. Other pages on the same GitHub Pages origin can access that browser storage. Notes, drafts, camera frames and calibration aren't saved by the page. Lookups contact the named provider only after approval. Google and music handoffs share the previewed details with that service only when you tap the approved link. Don't save private details on a shared device.</p><button id="clearLocal" type="button" class="secondary">Clear saved data and note draft</button></details>
 </section></div>
 <details class="help"><summary>How to get a better match</summary><p>Face the camera straight on with your forehead and chin in view. If the camera cuts off your face, move back a little. Use one cue at a time. If tracking drops, bring your face back to center. If your lighting or camera angle changes, recalibrate.</p><p>The camera matches your silent mouth movements to recordings you make. It does not read arbitrary speech. Matches may be wrong or missed. Check previews and try fewer action words at first.</p></details>
 <footer class="install-footer"><p id="privacyFooter">No microphone, camera uploads, or accounts. Public lookups are optional. Calls, messages and calendar events still need you to finish in the other app. No payments or brokerage access.</p><button id="showInstall" type="button" class="secondary" hidden>Install on this device</button></footer>
@@ -524,24 +527,50 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode!=='of
 // V1 command state and effect handlers. The camera classifier above is unchanged.
 const actions=[['call','Call a contact'],['text','Text a contact'],['email','Email a contact'],['calendar','Create a calendar event'],['navigate','Get directions'],['music','Open saved music'],['note','Copy or download a note'],['reminder','Create a calendar reminder'],['weather','Check weather'],['photo','Take a picture'],['news','News update'],['watch','Check my watchlist']];
 // Local-only, opt-in read-only account connection. Loading the Google library and opening consent are separate clicks.
-let googleLibraryReady=false;
+const googlePrefsKey='silent-commands-google-reconnect-v1';
+const googleRemember={calendar:false,contacts:false};
+try{const value=JSON.parse(localStorage.getItem(googlePrefsKey)||'null');for(const key of Object.keys(googleRemember))googleRemember[key]=value?.[key]===true;}catch{}
+function setGoogleRemember(key,value){
+  const other=key==='calendar'?'Calendar':'Contacts';googleRemember[key]=!!value;const box=$('rememberGoogle'+other);box.checked=!!value;
+  let stored=true;try{if(googleRemember.calendar||googleRemember.contacts)localStorage.setItem(googlePrefsKey,JSON.stringify(googleRemember));else localStorage.removeItem(googlePrefsKey);}catch{stored=false;}
+  copy('rememberGoogle'+other+'Note',!stored?'This browser could not save your choice beyond this visit.':value?'Quick reconnect is on. After the token expires, tap Reconnect. Google may reuse your earlier permission.':'Quick reconnect is off. Nothing was saved for this connection.');
+}
+function initGoogleRemember(key,name,onToggle){
+  const box=$('rememberGoogle'+name);box.checked=googleRemember[key];
+  if(box.checked)copy('rememberGoogle'+name+'Note','Quick reconnect is on. Tap Reconnect to ask Google to reuse your earlier permission.');
+  box.addEventListener('change',()=>{setGoogleRemember(key,box.checked);onToggle();});
+}
+let googleLibraryReady=false,calendarPrep=false;
 const agendaAccess=calendarAccess({clientId:GOOGLE_OAUTH_CLIENT_ID,onState:({status,message})=>{
   copy('calendarConnectionStatus',message);$('calendarDisconnect').hidden=status!=='connected';
-  $('calendarConnect').hidden=!googleLibraryReady||status==='connected';
+  syncCalendarReconnect(status==='connected');
   $('calendarAgenda').hidden=status!=='connected';
   if(status!=='connected'&&currentAction()==='agenda'){cancelAction('Connect Google Calendar first.');clearResult();}
 }});
 if(agendaAccess.configured&&window.isSecureContext){
   actions.push(['agenda','Read upcoming Google Calendar events']);$('calendarConnectPanel').hidden=false;
   copy('privacyFooter','No microphone or camera uploads. Google Calendar and Contacts are optional and read-only. Phone, Messages and email handoffs never send by themselves. No payments or brokerage access.');
-  $('calendarEnable').addEventListener('click',async()=>{
-    $('calendarEnable').disabled=true;copy('calendarConnectionStatus','Loading Google authorization.');
-    try{await loadGoogleAuthorization();googleLibraryReady=true;$('calendarConnect').hidden=false;$('calendarEnable').hidden=true;copy('calendarConnectionStatus','Choose your Google account when ready.');}
-    catch(e){copy('calendarConnectionStatus',e.message);}finally{$('calendarEnable').disabled=false;}
+  $('calendarEnable').addEventListener('click',()=>void readyCalendarReconnect());
+  $('calendarConnect').addEventListener('click',()=>agendaAccess.connect({reuse:googleRemember.calendar}));
+  $('calendarChooser').addEventListener('click',()=>agendaAccess.connect());
+  $('calendarDisconnect').addEventListener('click',()=>{
+    setGoogleRemember('calendar',false);setGoogleRemember('contacts',false);
+    addressBook.forget('Disconnected here. Revoking this app in Google can also affect Contacts.');void agendaAccess.disconnect();
   });
-  $('calendarConnect').addEventListener('click',()=>agendaAccess.connect());
-  $('calendarDisconnect').addEventListener('click',()=>{addressBook.forget('Disconnected here. Revoking this app in Google can also affect Contacts.');void agendaAccess.disconnect();});
+  $('calendarConnectPanel').addEventListener('toggle',()=>{if($('calendarConnectPanel').open&&googleRemember.calendar)void readyCalendarReconnect();});
+  initGoogleRemember('calendar','Calendar',()=>syncCalendarReconnect());
   $('calendarAgenda').addEventListener('click',()=>{if(intentState)exitIntent('');invalidateSelection();$('manualActions').open=true;$('action').value='agenda';showFields();presentActions(performance.now());previewAction();});
+}
+function syncCalendarReconnect(on=agendaAccess.connected()){
+  $('calendarConnect').hidden=!googleLibraryReady||on;
+  $('calendarChooser').hidden=!googleLibraryReady||on||!googleRemember.calendar;
+  copy('calendarConnect',googleRemember.calendar?'Reconnect Google Calendar':'Choose a Google account');
+}
+async function readyCalendarReconnect(){
+  if(googleLibraryReady||calendarPrep)return;
+  calendarPrep=true;$('calendarEnable').disabled=true;copy('calendarConnectionStatus','Loading Google authorization.');
+  try{await loadGoogleAuthorization();googleLibraryReady=true;$('calendarEnable').hidden=true;syncCalendarReconnect();copy('calendarConnectionStatus',googleRemember.calendar?'Tap Reconnect when ready. Nothing is read automatically.':'Choose your Google account when ready.');}
+  catch(e){copy('calendarConnectionStatus',e.message);}finally{calendarPrep=false;$('calendarEnable').disabled=false;}
 }
 const localKey='silent-commands-v1-settings';
 const wikiPage='https://en.wikipedia.org/wiki/Portal:Current_events';
@@ -1043,8 +1072,8 @@ $('saveMusic').addEventListener('click',()=>{
   if(!saveLocal())copy('musicStatus','Music link is saved for this visit only.');
 });
 $('clearLocal').addEventListener('click',()=>{
-  if(!window.confirm('Clear the contacts, watchlist, saved destination, music link and note draft on this device?'))return;
-  invalidateSelection();saved=blankSaved();let done=true;try{localStorage.removeItem(localKey);}catch{done=false;}
+  if(!window.confirm('Clear local contacts, watchlist, saved destination, music link, note draft and saved Google reconnect choices on this device? This also disconnects Google in this tab.'))return;
+  invalidateSelection();saved=blankSaved();setGoogleRemember('calendar',false);setGoogleRemember('contacts',false);agendaAccess.forget();addressBook.forget();let done=true;try{localStorage.removeItem(localKey);localStorage.removeItem(googlePrefsKey);}catch{done=false;}
   for(const id of ['watchlist','placeInput','musicInput','noteText'])$(id).value='';describeSaved();refreshContacts();copy('actionStatus',done?'Saved data and note draft cleared.':'The current entries were cleared; browser storage could not be checked.');
 });
 addEventListener('pagehide',()=>{if(agendaAccess.configured)agendaAccess.forget();clearResult();});
@@ -1053,10 +1082,10 @@ const importer=$('contactImport');
 const googlePane=$('googleContactsPanel');
 const devicePicker=window.isSecureContext&&window.top===window&&typeof navigator.contacts?.select==='function';
 $('pickDeviceContact').hidden=!devicePicker;$('noDevicePicker').hidden=devicePicker;
-let importRows=[],importSource='',googleReady=false,searchSeq=0;
+let importRows=[],importSource='',googleReady=false,contactsPrep=false,searchSeq=0;
 const addressBook=contactsAccess({clientId:GOOGLE_OAUTH_CLIENT_ID,onState:({status,message})=>{
   const on=status==='connected';$('googleContactSearchBox').hidden=!on;$('googleContactDisconnect').hidden=!on;
-  $('googleContactConnect').hidden=on||!googleReady;copy('googleContactsStatus',message);
+  syncContactsReconnect(on);copy('googleContactsStatus',message);
   if(!on){searchSeq++;$('googleContactQuery').value='';clearContactCandidates('google');}
 }});
 function importStatus(note){copy('contactImportStatus',note);}
@@ -1111,13 +1140,22 @@ $('contactFile').addEventListener('change',async event=>{
     presentContactCandidates(results,'file','No usable contact found. Try a .vcf export with phone or email, or add it manually.');
   }catch{importStatus('Could not read that contact file. Try another .vcf file.');}
 });
-$('googleContactEnable').addEventListener('click',async()=>{
-  $('googleContactEnable').disabled=true;copy('googleContactsStatus','Loading Google authorization.');
-  try{await loadGoogleAuthorization();googleReady=true;$('googleContactEnable').hidden=true;$('googleContactConnect').hidden=false;copy('googleContactsStatus','Choose the Google account when ready.');}
-  catch(e){copy('googleContactsStatus',e.message);}finally{$('googleContactEnable').disabled=false;}
-});
-$('googleContactConnect').addEventListener('click',()=>{try{addressBook.connect();}catch(e){copy('googleContactsStatus',e.message);}});
-$('googleContactDisconnect').addEventListener('click',()=>{addressBook.forget();clearContactCandidates('google');importStatus('Google Contacts disconnected in this tab.');});
+function syncContactsReconnect(on=addressBook.connected()){
+  $('googleContactConnect').hidden=!googleReady||on;
+  $('googleContactChooser').hidden=!googleReady||on||!googleRemember.contacts;
+  copy('googleContactConnect',googleRemember.contacts?'Reconnect Google Contacts':'Choose a Google account');
+}
+async function readyContactsReconnect(){
+  if(googleReady||contactsPrep)return;
+  contactsPrep=true;$('googleContactEnable').disabled=true;copy('googleContactsStatus','Loading Google authorization.');
+  try{await loadGoogleAuthorization();googleReady=true;$('googleContactEnable').hidden=true;syncContactsReconnect();copy('googleContactsStatus',googleRemember.contacts?'Tap Reconnect when ready. Nothing is read automatically.':'Choose the Google account when ready.');}
+  catch(e){copy('googleContactsStatus',e.message);}finally{contactsPrep=false;$('googleContactEnable').disabled=false;}
+}
+$('googleContactEnable').addEventListener('click',()=>void readyContactsReconnect());
+$('googleContactConnect').addEventListener('click',()=>{try{addressBook.connect({reuse:googleRemember.contacts});}catch(e){copy('googleContactsStatus',e.message);}});
+$('googleContactChooser').addEventListener('click',()=>{try{addressBook.connect();}catch(e){copy('googleContactsStatus',e.message);}});
+$('googleContactDisconnect').addEventListener('click',()=>{setGoogleRemember('contacts',false);addressBook.forget();clearContactCandidates('google');importStatus('Google Contacts disconnected in this tab.');});
+initGoogleRemember('contacts','Contacts',()=>syncContactsReconnect());
 $('googleContactQuery').addEventListener('input',()=>{searchSeq++;addressBook.cancelSearch();clearContactCandidates('google');importStatus('');});
 $('googleContactForm').addEventListener('submit',async event=>{
   event.preventDefault();if(!addressBook.connected()||!googlePane.open||!importer.open)return;
@@ -1130,7 +1168,7 @@ $('googleContactForm').addEventListener('submit',async event=>{
 });
 function clearTransientContacts(){searchSeq++;addressBook.cancelSearch();$('googleContactQuery').value='';clearContactCandidates();importStatus('');}
 importer.addEventListener('toggle',()=>{if(!importer.open)clearTransientContacts();});
-googlePane.addEventListener('toggle',()=>{if(!googlePane.open){searchSeq++;addressBook.cancelSearch();$('googleContactQuery').value='';clearContactCandidates('google');importStatus('');}});
+googlePane.addEventListener('toggle',()=>{if(!googlePane.open){searchSeq++;addressBook.cancelSearch();$('googleContactQuery').value='';clearContactCandidates('google');importStatus('');}else if(googleRemember.contacts)void readyContactsReconnect();});
 addEventListener('pagehide',()=>{clearTransientContacts();addressBook.forget();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTransientContacts();});
 

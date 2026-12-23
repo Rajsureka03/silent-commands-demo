@@ -48,11 +48,11 @@ export function contactsAccess({clientId,oauth=()=>globalThis.google?.accounts?.
   function connected(){return !!grant&&grant.until>now();}
   function cancelSearch(){if(active)active.abort();active=null;}
   function clear(message){epoch++;grant=null;inPopup=false;cancelSearch();clearTimeout(expires);clearTimeout(popupTimer);onState({status:'disconnected',message});}
-  function connect(){
+  function connect({reuse=false}={}){
     if(inPopup)return;
     if(!/^[\w-]+\.apps\.googleusercontent\.com$/.test(clientId||''))throw new Error('Google Contacts is not configured.');
     const api=oauth();if(!api?.initTokenClient)throw new Error('Enable the Google Contacts connection first.');
-    clear('Choose your account and review the read-only permission in Google.');const version=epoch;inPopup=true;
+    clear(reuse?'Checking your earlier permission with Google.':'Choose your account and review the read-only permission in Google.');const version=epoch;inPopup=true;
     const fail=message=>{if(version===epoch)clear(message);};
     popupTimer=setTimeout(()=>fail('Google Contacts authorization timed out. Try again.'),120000);
     try{
@@ -64,7 +64,7 @@ export function contactsAccess({clientId,oauth=()=>globalThis.google?.accounts?.
         grant={token:reply.access_token,until:now()+ttl};expires=setTimeout(()=>fail('Google Contacts access expired. Reconnect to search again.'),ttl);
         onState({status:'connected',message:'Google Contacts is connected in this tab. Nothing has been read.'});
       },error_callback:()=>fail('The Google window closed or was blocked. Try a normal browser tab.')});
-      client.requestAccessToken({prompt:'select_account',include_granted_scopes:false});
+      client.requestAccessToken({prompt:reuse?'':'select_account',include_granted_scopes:false});
     }catch{fail('Could not open Google Contacts authorization. Try again.');}
   }
   async function search(raw){

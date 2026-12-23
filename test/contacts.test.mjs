@@ -31,3 +31,6 @@ test('local vCard and device data return only valid selectable names and handles
   assert.deepEqual(deviceCandidates([{name:['Taylor'],tel:['tel:+15550101234','+15550101234','+15550101234;ext=55'],email:['test@example.test','x\ny@example.test']}]),[{name:'Taylor',tel:['+15550101234'],mail:['test@example.test']}]);
   assert.deepEqual(parseCards('x'.repeat(131073)),[]);
 });
+test('explicit reconnect asks Google to reuse consent without broadening scope or searching',()=>{
+  const a=make();try{a.c.connect({reuse:true});assert.deepEqual(a.prompt(),{prompt:'',include_granted_scopes:false});assert.equal(a.config().scope,CONTACTS_SCOPE);a.grant();assert(a.c.connected());assert.deepEqual(a.calls,[]);}finally{a.c.forget();}
+});

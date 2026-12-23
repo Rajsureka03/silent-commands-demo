@@ -38,3 +38,7 @@ test('revocation or expiry must reconnect before any new read',async()=>{
 test('late consent result cannot reconnect after tab forget',()=>{
   const {state,api}=setup();api.connect();const callback=state.init.callback;api.forget();callback({access_token:'late-token',expires_in:3600,scope:CALENDAR_SCOPE});assert(!api.connected());
 });
+test('explicit reconnect asks Google to reuse consent, with an account chooser fallback',()=>{
+  const {state,api}=setup();api.connect({reuse:true});assert.deepEqual(state.options,{prompt:'',include_granted_scopes:false});
+  state.init.error_callback({type:'popup_closed'});assert(!api.connected());api.connect();assert.equal(state.options.prompt,'select_account');assert.deepEqual(state.requests,[]);api.forget();
+});
