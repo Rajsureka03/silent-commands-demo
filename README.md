@@ -23,6 +23,8 @@ Under **Local contacts** → **Import selected contacts**, choose a contact from
 
 For Calendar and Google Contacts separately, you can turn on **Remember quick reconnect on this browser**. Opening a remembered panel makes the reconnect button ready. Tap it to ask Google to reuse earlier permission. The app saves only the preference, not an account identifier or access token. Google can still ask you to sign in or grant access. Nothing is read automatically. Uncheck it or use Disconnect to turn it off.
 
+**Gmail and Google Photos (optional):** Gmail uses read-only metadata permission and shows up to five inbox senders, subjects and received dates after a tap-approved preview. No bodies, attachments, modifying labels or sending. The Photos Picker asks for permission to see only items you choose; open Google’s own picker to select up to six, return and tap to approve loading their names and types. Open supported photo thumbnails one at a time with a separate tap-approved preview. No whole-library access, backups, uploads, background polling or persistent tokens. Closing the tab disconnects the app.
+
 Supported action words: CALL, TEXT, EMAIL, CALENDAR, NAVIGATE, MUSIC, NOTE, REMINDER, WEATHER, PHOTO, NEWS, INVESTMENTS. The old four-cue Color practice is still available under optional camera practice.
 
 - CALL and TEXT open Phone or Messages; SMS prefill can vary. EMAIL opens Gmail compose with a default mail-app fallback. Nothing sends on its own.
