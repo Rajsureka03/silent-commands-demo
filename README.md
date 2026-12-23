@@ -17,6 +17,8 @@ After an online visit finishes caching the app, its camera and practice flow can
 
 In a dim room, try **Turn on screen light** after starting the camera. It uses a steady bright screen, not a flash or an automatic brightness change. The app can enhance usable dim frames on-device, but you must tap to approve in that mode. If it cannot see your face, camera cues pause. A camera cannot recover information from a completely dark frame.
 
+Under **Local contacts** → **Import selected contacts**, choose a contact from a supported phone browser picker (such as Chrome on Android), a local `.vcf` contact file, or a separate read-only **Google Contacts** search. This site cannot read the iPhone Contacts database directly. On Google Contacts, a search runs only after you tap Search; review and copy a selected name and number or email to this browser. Contacts are not written back to Google or the phone. Google access expires with the tab; chosen local copies remain until removed. Gmail opens a compose screen and does not get account API access. `tel:` and `sms:` open system apps, never place a call or send a message themselves. Some Messages apps may omit the prefilled body; copy it from the approved result and paste it there.
+
 Supported action words: CALL, TEXT, EMAIL, CALENDAR, NAVIGATE, MUSIC, NOTE, REMINDER, WEATHER, PHOTO, NEWS, INVESTMENTS. The old four-cue Color practice is still available under optional camera practice.
 
 - CALL and TEXT open Phone or Messages; SMS prefill can vary. EMAIL opens Gmail compose with a default mail-app fallback. Nothing sends on its own.
