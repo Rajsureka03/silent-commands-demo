@@ -190,7 +190,7 @@ class MouthGate {
       const rows=this.rows.filter(row=>row.t<=this.end+55), duration=this.end-this.start;
       this.reset();
       if(rows.length<5 || duration<145) return {rejected:true};
-      return {sample:resample(rows),duration,degraded:rows.some(row=>row.degraded)};
+      return {sample:resample(rows),duration,degraded:rows.some(row=>row.degraded),quality:{frames:rows.length,peak:Math.max(...rows.map(row=>mag(row.f)))/this.threshold}};
     }
     return null;
   }
@@ -212,6 +212,16 @@ function distance(a,b){
     grid[i][j]=mag(diff)+Math.min(grid[i-1][j]+.006,grid[i][j-1]+.006,grid[i-1][j-1]);
   }
   return grid[n][n]/n + .008*Math.abs(Math.log(a.duration/b.duration));
+}
+// Publish a replacement profile only after a complete, consistent set. Keep a good pair if one take differs.
+function assessPracticeTake(samples,event){
+  if(event.degraded||event.quality?.frames<5||event.quality?.peak<1.12)return {keep:samples,done:false,retry:'That shape was too faint or off-center. Keep your eyes and mouth visible, make the shape a little clearer, then relax.'};
+  const all=[...samples,event];if(all.length<3)return {keep:all,done:false};
+  const pairs=[[0,1],[0,2],[1,2]].map(([i,j])=>({i,j,d:distance(all[i],all[j])})).sort((a,b)=>a.d-b.d);
+  const limit=.070;
+  if(pairs[2].d<=limit)return {keep:all,done:true};
+  if(pairs[0].d<=limit){const {i,j}=pairs[0];return {keep:[all[i],all[j]],done:false,retry:'Two samples matched. Repeat the word at the same speed and finish with relaxed lips.'};}
+  return {keep:[],done:false,retry:'Those samples were too different. Try this word again from a relaxed starting position.'};
 }
 function classify(candidate,bank,useStarters=false){
   if(!candidate?.sample) return null;
@@ -258,7 +268,7 @@ const ctx=cc.getContext('2d',{willReadFrequently:true}); video.muted=true;
 let task,stream,generation=0,mode='off',bank=emptyBank(),index=0,stable=[],neutral,gate,tracked=false,trackingDegraded=false;
 let recording=null,previousVideo=-1,lastFrame=-Infinity,lastMatch=-Infinity,match=null,demo=emptyDemo(),banner='',startText='';
 let lists=[],doPractice=false,preferredTraining=false;
-const selectedWords=new Set(['call','weather','photo','news']);
+const selectedWords=new Set(['text','call','weather','photo']);
 for(const c of actionCues){
   const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.value=c.key;
   check.checked=['yes','no'].includes(c.key)||selectedWords.has(c.key);
@@ -355,7 +365,7 @@ async function start(){
       if(token!==generation)return;
       try{
         if(video.readyState>=2 && now-lastFrame>=42 && previousVideo!==video.currentTime){
-          if(now-lastFrame>340){gate?.reset();stable=[];if(mode==='rest'&&!doPractice)recording=null;if(pendingAction?.cue)cancelAction('Camera paused. Preview canceled.');if(mode==='teach'&&recording){recording=null;banner='Camera paused. Try that sample again.';}}
+          if(now-lastFrame>340){gate?.reset();stable=[];if(mode==='rest'&&!doPractice)recording=null;if(pendingAction?.cue){if(intentState)exitIntent('Camera paused. Preview canceled.');else cancelAction('Camera paused. Preview canceled.');}if(mode==='teach'&&recording){recording=null;banner='Camera paused. Try that sample again.';}}
           previousVideo=video.currentTime;lastFrame=now;tick(now);
         }else if(now-lastFrame>460 && tracked){lost('Camera paused','No new frames. Keep the app visible.');}
       }catch(error){console.error(error);stop('Face tracking stopped. Try again in a current version of Safari or Chrome.');return;}
@@ -364,7 +374,7 @@ async function start(){
   }catch(e){console.error(e);if(token===generation) stop('Could not start the face model. Try again in a current version of Safari or Chrome.');}
 }
 function lost(label,info){
-  if(pendingAction?.cue)cancelAction('Tracking was lost. Preview canceled.');
+  if(pendingAction?.cue){if(intentState)exitIntent('Tracking was lost. Preview canceled.');else cancelAction('Tracking was lost. Preview canceled.');}
   stable=[];gate?.reset();match=null;
   if(demo.until)demo={...demo,until:0,note:'Reset canceled because tracking was lost.'};
   if(recording){recording=null;if(doPractice)banner='Sample stopped when tracking was lost. Try it again.';}
@@ -378,9 +388,10 @@ function tick(now){
   const face=task.detectForVideo(video,now).faceLandmarks;
   const f=faceFeatures(face[0],video.videoWidth,video.videoHeight,mode==='live'&&!practiceMode,neutral);
   if(!f)return lost('Not tracking','Keep your eyes and mouth visible and face the camera.');
-  const features=f.values;trackingDegraded=f.degraded;
-  setTracking(f.partial?'Partial tracking':'Tracking',f.degraded?'Best guesses only. Center your face for a clear YES.':f.partial?'Eyes and mouth are visible.':'Face in view.',true,f.degraded);
+  const features=f.values;trackingDegraded=f.partial;
+  setTracking(f.partial?'Partial tracking':'Tracking',f.partial?'Best guesses only. Center your whole face for a clear silent YES.':'Face in view.',true,f.partial);
   if(mode==='rest'){
+    if(f.partial){stable=[];recording=null;banner='Fit your whole face in view for calibration.';return;}
     if(!recording&&!doPractice)recording={start:now};
     if(!recording)return;
     stable.push(features);
@@ -389,22 +400,26 @@ function tick(now){
     if(stable.length<10){stable=[];banner='Not enough clear frames. Hold still and try again.';return;}
     const base=average(stable), noise=neutralNoise(stable,base); stable=[];
     if(noise>.020){banner='Your face moved during setup. Relax your lips and try again.';return;}
-    neutral=base;gate=new MouthGate(neutral,Math.max(.020,noise*2.6+.008),practiceMode?1550:2700);mode=doPractice?'teach':'live';banner=doPractice?'Tap Record sample. Wait for Go, then mouth the cue once.':'';return;
+    neutral=base;gate=new MouthGate(neutral,Math.max(.020,noise*2.6+.008),practiceMode?1550:2700);mode=doPractice?'teach':'live';banner=doPractice?'Tap Record sample. Relax, wait for Go, mouth the cue once, then relax again.':'';return;
   }
   if(mode==='teach'){
     if(!recording)return;
+    if(f.partial){recording=null;gate.reset();banner='Fit your whole face in view and record this sample again.';return;}
     if(now>recording.cutoff){gate.reset();recording=null;banner='No complete cue recorded. Start relaxed, make a clear shape, then relax again.';return;}
     if(now<recording.go){banner=`Keep lips relaxed. Starting in ${Math.ceil((recording.go-now)/500)}…`;}
     else banner='Go. Mouth it once, then relax.';
     const event=gate.feed(features,now);
     if(!event)return;
     if(now<recording.go||event.rejected){recording=null;gate.reset();banner='Try again: wait for Go and finish with relaxed lips.';return;}
-    const current=cues[index];bank[current.key].push(event);if(!practiceMode)retainSample(current.key,event);recording=null;gate.reset();
-    if(bank[current.key].length===3)index++;
-    if(index>=cues.length){mode='live';doPractice=false;lastMatch=-Infinity;banner='';if(!practiceMode)copy('actionStatus','Ready. Mouth an action word or choose one on screen.');return;}
+    const current=cues[index];recording=null;gate.reset();
+    const outcome=practiceMode?{keep:[...bank[current.key],event],done:bank[current.key].length===2}:assessPracticeTake(bank[current.key],event);
+    bank[current.key]=outcome.keep;
+    if(outcome.retry){banner=outcome.retry;return;}
+    if(outcome.done){if(!practiceMode)learned[current.key]=outcome.keep.slice();index++;}
+    if(index>=cues.length){mode='live';doPractice=false;lastMatch=-Infinity;banner='';if(!practiceMode)copy('actionStatus','Ready. Try a trained silent command.');return;}
     banner=`${current.label} sample saved. ${cues[index].tip}`;return;
   }
-  const event=gate.feed(features,now,f.degraded);
+  const event=gate.feed(features,now,f.partial);
   if(event&&now-lastMatch>425){
     lastMatch=now;match=classify(event,bank,!practiceMode)||{};
     if(match.key){if(practiceMode)demo=handleDemo(demo,match.key,now);else receiveCue({...match,sample:event},now);}
