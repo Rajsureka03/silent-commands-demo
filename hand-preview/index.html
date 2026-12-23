@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex, nofollow"><meta name="description" content="Hands-only Silent Commands camera preview with tap-to-approve practice actions."><meta name="theme-color" content="#eef5ef">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src 'self'; img-src 'self'; media-src blob:; base-uri 'none'; form-action 'none'">
+<title>Silent Commands | Hands preview</title><link rel="stylesheet" href="styles.css"><script type="module" src="main.mjs"></script></head>
+<body><main>
+<header><p class="eyebrow">SILENT COMMANDS / HANDS PREVIEW</p><h1>Give a command with one hand</h1><p>Try three fixed signs. A match proposes a color change. Nothing changes until you tap Approve.</p></header>
+<section class="panel camera" aria-labelledby="cameraTitle"><div class="top"><h2 id="cameraTitle">Front camera</h2><button id="camera" type="button">Start hand tracking</button></div>
+<div class="feed" id="feed"><video id="video" playsinline muted autoplay hidden aria-label="Live front camera preview"></video><span id="cameraOff">Camera is off</span></div>
+<p class="status" id="status" role="status">Start the camera, then keep your hands out of view briefly.</p>
+<div class="review" id="review" hidden><p class="eyebrow">TAP TO CONFIRM</p><h3 id="previewTitle" aria-live="polite"></h3><p id="previewDetail"></p><div class="row"><button type="button" id="approve">Approve color change</button><button type="button" id="cancel" class="secondary">Cancel</button></div></div>
+</section>
+<section class="panel" aria-labelledby="signs"><p class="eyebrow">TRY THESE</p><h2 id="signs">Three practice signs</h2><p>Keep just one hand in view and hold the sign for about a second. Lower your hand out of view between tries.</p>
+<ul class="poses"><li><span aria-hidden="true">👍</span><strong>Thumbs up</strong><small>Suggests blue</small></li><li><span aria-hidden="true">☝️</span><strong>One finger up</strong><small>Suggests amber</small></li><li><span aria-hidden="true">✌️</span><strong>Two-finger V</strong><small>Suggests violet</small></li></ul>
+<div id="result" class="result" data-color="none"><span class="swatch" aria-hidden="true"></span><p id="resultText" role="status">No color approved yet.</p></div></section>
+<footer>Camera processing stays on this device. No microphone, sign-in, saved video, or outgoing actions. This preview is separate from the mouth-cue demo.</footer>
+</main></body></html>
