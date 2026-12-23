@@ -2,6 +2,15 @@
 
 Open the GitHub Pages link in Safari on iPhone or a current desktop browser. Camera access needs HTTPS or localhost. An in-app preview might not support the camera. The single `index.html` bundles the camera model, code and styles.
 
+## Add it to your home screen
+
+- On iPhone, open the site in Safari. Tap **Share** (it may be under the page menu), then **Add to Home Screen**. If **Open as Web App** appears, turn it on, then tap **Add**.
+- On Android, open the site in Chrome and tap **Install app** when available. You can also look in the Chrome menu for **Install app** or **Add to Home screen**.
+
+After an online visit finishes caching the app, its camera and practice flow can open offline. Weather, news and public quotes still need a connection. The app caches its own files, not camera frames, contact data or lookup results.
+
+## Use the app
+
 1. Choose the words you want to train. YES and NO are required. Start with a few action words before trying the whole set.
 2. Tap **Start camera**, allow access, and set a relaxed neutral pose. Record three samples of each word. For a sample, wait for **Go**, mouth the word without speaking, then relax again.
 3. In Live mode, mouth a trained action word to preview that action. You can also select the action on screen. Fill in the contact, draft or event details first. Read the preview, then mouth **YES** to approve or **NO** to cancel. No clear YES, no action. The preview also cancels if tracking drops, inputs change, or the preview expires.
