@@ -38,7 +38,7 @@ html{scrollbar-width:none} :root{color-scheme:light;--paper:#f6f2eb;--card:#fffd
 <label id="noteField" hidden>Note<textarea id="noteText" rows="5" maxlength="4000" autocomplete="off" placeholder="Type a note to copy or download after approval"></textarea><span class="note">The draft is not saved by this page and does not sync to your notes app.</span></label>
 <label id="weatherField" hidden>Location<select id="weatherLocation"><option value="default">Dallas, TX (default)</option><option value="nearby">Use my approximate location</option></select></label>
 <label id="tickerField" hidden>Public watchlist<textarea id="watchlist" rows="2" maxlength="160" autocapitalize="characters" placeholder="Exchange:TICKER, Exchange:TICKER"></textarea><span class="note">Up to five symbols. Use the exchange prefix, e.g. NASDAQ:AAPL. This is not your portfolio.</span></label></div>
-<div class="row action-buttons"><button type="button" id="previewCmd">Preview action</button></div>
+<div class="row action-buttons"><button type="button" id="previewCmd" disabled>Preview action</button></div>
 <div class="action-status" id="actionStatus" role="status">Choose an action to get started. Only photos need the camera.</div>
 <div id="reviewCmd" class="review" hidden><strong id="reviewTitle"></strong><div id="reviewText"></div><p class="note" id="reviewHint">Check the details before you approve.</p><div class="row"><button type="button" id="approveCmd">Yes, approve</button><button type="button" id="cancelCmd" class="secondary" hidden>Cancel</button></div></div>
 <div id="actionResult" class="result" hidden></div>
@@ -462,7 +462,9 @@ function currentAction(){return $('action').value;}
 function currentTarget(){return saved.contacts.find(c=>c.id===$('recipient').value);}
 function contactMethod(a){return a==='email'?'email':'phone';}
 function isCommunication(a){return ['call','text','email'].includes(a);}
+addOption($('action'),'','Choose an action');
 for(const [value,label] of actions)addOption($('action'),value,label);
+$('action').value='';
 $('watchlist').value=saved.watchlist;
 const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'device time zone';
 $('placeInput').value=saved.place;$('musicInput').value=saved.music;
@@ -586,6 +588,7 @@ function approvePreview(now=performance.now()){
   cancelAction('Approved.');void runAction(cmd);
 }
 function presentActions(now){
+  $('previewCmd').disabled=!currentAction();
   $('switchMode').disabled=mode==='loading';
   if(pendingAction&&now>=pendingAction.until)cancelAction('Preview expired. Nothing ran.');
   document.body.classList.toggle('action-mode',!practiceMode);
@@ -752,7 +755,7 @@ async function runAction(cmd){
     }
   }finally{if(actionJob===job)actionJob=null;}
 }
-$('action').addEventListener('change',()=>{invalidateSelection();showFields();});
+$('action').addEventListener('change',()=>{invalidateSelection();showFields();presentActions(performance.now());});
 for(const id of ['recipient','subject','message','eventTitle','eventStart','eventEnd','weatherLocation','watchlist','placeInput','musicInput','noteText']){
   $(id).addEventListener('input',invalidateSelection);$(id).addEventListener('change',invalidateSelection);
 }
