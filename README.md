@@ -11,19 +11,20 @@ After an online visit finishes caching the app, its camera and practice flow can
 
 ## Use the app
 
-1. Choose the words you want to train. YES and NO are required. Start with a few action words before trying the whole set.
-2. Tap **Start camera**, allow access, and set a relaxed neutral pose. Record three samples of each word. For a sample, wait for **Go**, mouth the word without speaking, then relax again.
-3. In Live mode, mouth a trained action word to preview that action. You can also select the action on screen. Fill in the contact, draft or event details first. Read the preview, then mouth **YES** to approve or **NO** to cancel. No clear YES, no action. The preview also cancels if tracking drops, inputs change, or the preview expires.
+- **Quick start:** Pick any action on screen, no camera or practice needed except for PHOTO. Start the camera if you want to try silent commands. After a brief neutral pose, synthetic starter shapes can suggest matches; their accuracy on real people is untested. Use the menu if they miss.
+- **Train for accuracy:** Select words, start your camera and set a neutral pose. Record three samples per word. Wait for Go, mouth the word and return to relaxed lips. You can stop practice at any time and use the same action menu.
+- All actions show a frozen preview. Tap **Yes, approve**, or use a clear trained silent YES. Starter or partial guesses never approve anything on their own. Camera suggestions may appear with only part of your face visible if enough landmarks remain; if your lips or eyes are out of view, use the menu. Confirmed usable camera samples refine matches in the current tab only.
 
-Supported action words: CALL, TEXT, EMAIL, CALENDAR, WEATHER, PHOTO, NEWS, INVESTMENTS. The old four-cue color demo is available separately as Color practice. The app learns individual mouth motions from your samples. It is not a general lip reader, and accuracy depends on the person, camera and lighting.
+Supported action words: CALL, TEXT, EMAIL, CALENDAR, NAVIGATE, MUSIC, NOTE, REMINDER, WEATHER, PHOTO, NEWS, INVESTMENTS. The old four-cue Color practice is still available under optional camera practice.
 
-- Calls and editable text/email drafts use links to the native app. The page does not call or send on its own. Some iOS versions may ignore the SMS body, so the draft is also available to copy.
-- Calendar creates a local `.ics` event file. Import it and add any guests yourself.
+- CALL and TEXT open Phone or Messages; SMS prefill can vary. EMAIL opens Gmail compose with a default mail-app fallback. Nothing sends on its own.
+- CALENDAR pre-fills a Google Calendar event and offers an `.ics` file. REMINDER opens a 15-minute calendar event draft; add your notification and save it in Google Calendar. The app does not read your calendar or choose a Google account.
+- NAVIGATE goes to a locally saved destination in Google Maps. MUSIC opens a locally saved Spotify, Apple Music or YouTube link. NOTE copies or exports the current text without saving or syncing to a notes account.
 - Photos come from the open front camera and are not uploaded.
 - Weather fetches from [Open-Meteo](https://open-meteo.com/). Approximate coordinates are sent only when chosen and permitted. The default uses Dallas, TX.
 - News shows selected headlines from [Wikipedia Current events](https://en.wikipedia.org/wiki/Portal:Current_events).
 - The watchlist uses public, potentially delayed quotes via [TradingView](https://www.tradingview.com/widget-docs/widgets/tickers/single-ticker/). Enter up to five exchange-prefixed symbols (for example `NASDAQ:AAPL`). It does not show personal holdings or balances. No bank or broker connection, trades, or payments.
 
-The page never opens a microphone. Camera frames and practice samples are processed on the device. The page saves contacts and watchlist in this browser's storage, shared with other pages on the same origin. Use the in-app clear button to remove this data. Lookups contact the stated provider only after approval.
+The page never opens a microphone. Camera frames and practice samples are processed on the device. The page saves contacts, watchlist, the saved destination and the saved music link in this browser's storage, shared with other pages on the same origin. Use the in-app clear button to remove this data. Lookups contact the stated provider only after approval.
 
 V1 changes the controls and workflow around the existing MediaPipe model. The embedded MediaPipe runtime is licensed under Apache 2.0; attribution and license are included in the HTML source.

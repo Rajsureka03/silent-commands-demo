@@ -1,7 +1,7 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `silent-commands-shell:${scope.pathname}:`;
-const cacheName = `${prefix}1`;
+const cacheName = `${prefix}2`;
 const shell = ['manifest.webmanifest', 'icons/app-192.png', 'icons/app-512.png', 'icons/app-maskable-512.png', 'icons/apple-touch-icon.png'];
 const assets = new Set(shell.map(path => new URL(path, scope).href));
 const urlForPage = scope.href;
@@ -9,7 +9,7 @@ const index = new URL('index.html', scope);
 
 self.addEventListener('install', event => {
   const requests = [...assets, urlForPage].map(url => new Request(url, {cache:'reload'}));
-  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(requests)));
+  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(requests)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', event => {
@@ -28,7 +28,7 @@ self.addEventListener('fetch', event => {
 
   // Only the app shell is cached. Camera frames, contacts and lookup results never pass through this worker.
   const cache = caches.open(cacheName);
-  const network = fetch(event.request);
+  const network = fetch(event.request,{cache:'no-cache'});
   event.waitUntil(Promise.all([cache, network.then(response => response.ok && !response.redirected ? response.clone() : null)]).then(async ([store, response]) => {
     if (!response) return;
     const etag = response.headers.get('etag');
